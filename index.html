@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#FBF5EA">
+<meta name="description" content="MalPop Vietnamese v1.0 — learn real Vietnamese in bite-sized pops. Pronunciation, 6 tones &amp; special vowels (45: ngang · huyền · sắc · hỏi · ngã · nặng · ă · â · đ · ê · ô · ơ · ư · consonants · finals), 500 essential words (10 categories × 50), 300 Core Patterns with plug-and-play examples, 50 Vibe Slider temperature trios + Vibe Lab Quiz, 30 wholesome Rizz lines, 240 Travel Survival phrases (9 situations + 113 · 114 · 115 emergency numbers + 9:16 emergency wallpaper), 100 Hanoi (North) vs Saigon (South) · Da Nang (Central) comparisons, 60 Textbook vs Real cards, 100 Glue Words (connectors · adverbs · fillers · nhé↔nha pairs · linking phrases), 🎙️ Pro mic voice search, 🎧 hands-free continuous listening, a 🔁 Review Notebook (SRS 1·3·7·14 days), a 5-level Survival Quiz and a daily 3-minute quest — for English, 한국어, 日本語, 中文, Español, ไทย, Français, Deutsch, Bahasa Indonesia and Português learners.">
+<title>MalPop Vietnamese — Real Vietnamese: Sounds, 500 Words, 300 Patterns, North vs South vs Central &amp; Survival</title>
+<link rel="canonical" href="https://vi.malpop.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MalPop Vietnamese">
+<meta property="og:url" content="https://vi.malpop.com/">
+<meta property="og:title" content="MalPop Vietnamese — Real Vietnamese: Sounds, 500 Words, 300 Patterns, North vs South vs Central &amp; Survival">
+<meta property="og:description" content="45 sounds (6 tones) · 500 words (10 categories) · 50 vibe trios + Vibe Lab Quiz · 30 rizz lines · 300 patterns · 240 survival · 100 Hanoi vs Saigon vs Da Nang · 60 textbook vs real · 100 glue words · 🎙️ mic voice search · 🎧 handsfree loop · SRS Review Notebook · 113 · 114 · 115.">
+<meta property="og:image" content="https://vi.malpop.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MalPop Vietnamese v1.0 — 45 sounds · 500 vocab · 300 patterns · 240 survival · 100 Hanoi vs Saigon vs Da Nang · 60 textbook vs real · 100 glue words · Vibe Lab Quiz · SRS Review Notebook">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MalPop Vietnamese — Real Vietnamese: Sounds, 500 Words, 300 Patterns, North vs South vs Central &amp; Survival">
+<meta name="twitter:description" content="45 sounds · 500 words · 300 patterns · 240 survival · 100 Hanoi vs Saigon vs Da Nang · 60 textbook vs real · 100 glue words · Vibe Lab Quiz · SRS Review Notebook.">
+<meta name="twitter:image" content="https://vi.malpop.com/assets/og-card.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Live site bar -->
+  <div class="webpreview-bar" role="note">
+    <a class="wp-back notranslate" href="https://malpop.com/" target="_blank" rel="noopener" translate="no">← MalPop</a>
+    <span class="wp-txt" data-i18n="wpText">vi.malpop.com · v1.0</span>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="logo-img notranslate" src="assets/malpop-3d-handflag-vietnamese-256.webp" alt="MalPop Vietnamese 3D mascot holding a miniature Vietnamese flag" width="32" height="32" decoding="async">
+      <span class="brand-name">Mal<span class="pop">Pop</span></span>
+      <span class="brand-sub">Vietnamese</span>
+    </div>
+    <div class="top-right">
+      <button class="gsearch-btn" type="button" id="gSearchBtn" data-i18n-aria="searchAria" aria-label="Search all tabs"><span aria-hidden="true">🔍</span> <span data-i18n="searchBtn">Search</span></button>
+      <button class="pro-pill" type="button" id="proTopBtn" aria-pressed="false"><span aria-hidden="true">👑</span> <span>Pro</span></button>
+    </div>
+  </header>
+
+  <!-- 10 learner UI languages: en · ko · ja · zh · es · th · fr · de · id · pt -->
+  <div class="lang-bar-wrap">
+    <div class="lang-switch" role="group" id="langSwitch" data-i18n-aria="langAria">
+      <button class="lang-btn is-active" type="button" data-lang="en" id="langEn" aria-pressed="true" lang="en" title="English">EN</button>
+      <button class="lang-btn" type="button" data-lang="ko" id="langKo" aria-pressed="false" lang="ko" title="한국어">한국어</button>
+      <button class="lang-btn" type="button" data-lang="ja" id="langJa" aria-pressed="false" lang="ja" title="日本語">日本語</button>
+      <button class="lang-btn" type="button" data-lang="zh" id="langZh" aria-pressed="false" lang="zh-CN" title="中文">中文</button>
+      <button class="lang-btn" type="button" data-lang="es" id="langEs" aria-pressed="false" lang="es" title="Español">ES</button>
+      <button class="lang-btn" type="button" data-lang="th" id="langTh" aria-pressed="false" lang="th" title="ไทย">ไทย</button>
+      <button class="lang-btn" type="button" data-lang="fr" id="langFr" aria-pressed="false" lang="fr" title="Français">FR</button>
+      <button class="lang-btn" type="button" data-lang="de" id="langDe" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+      <button class="lang-btn" type="button" data-lang="id" id="langId" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+      <button class="lang-btn" type="button" data-lang="pt" id="langPt" aria-pressed="false" lang="pt" title="Português">PT</button>
+    </div>
+  </div>
+
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-main">
+      <div class="mascot"><img class="notranslate" src="assets/malpop-3d-handflag-vietnamese-mascot.webp" alt="Malpopi, the MalPop Vietnamese 3D mascot holding a miniature Vietnamese flag" width="76" height="76" decoding="async"></div>
+      <div class="hero-txt">
+        <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Vietnamese,<br>one pop at a time.</h1>
+        <p class="hero-sub" id="heroSub" data-i18n="heroSub">45 sounds · 500 vocab · 50 vibe · 30 rizz · 300 patterns · 240 survival · 100 North vs South vs Central · 60 textbook vs real · 100 glue words</p>
+      </div>
+    </div>
+    <div class="phon-row">
+      <div class="phon-label">
+        <span class="phon-title" data-i18n="phonTitle">Easy Phonetic</span>
+        <span class="phon-sample" data-i18n="phonSample">« sin CHOW » style</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="phonToggle" checked data-i18n-aria="phonAria" aria-label="Easy Phonetic">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered, persisted in localStorage malpop_vi_quest_v2 -->
+  <section class="quest" id="questBar" aria-label="Daily 3-Min Quest"></section>
+
+  <div class="tabs-wrap">
+    <nav class="mode-tabs" role="tablist" id="modeTabs" data-i18n-aria="tabAria">
+      <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-tab="pron" id="tab-pron" data-i18n="tabPron">🔤 Sounds (45)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="vocab" id="tab-vocab" data-i18n="tabVocab">📚 Vocab (500)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="vibe" id="tab-vibe" data-i18n="tabVibe">🌡️ Vibe (50)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="patterns" id="tab-patterns" data-i18n="tabPatterns">🧩 Patterns (300)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="survival" id="tab-survival" data-i18n="tabSurvival">🧳 Survival (240)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="regional" id="tab-regional" data-i18n="tabRegional">🌍 North · South · Central (100)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="textbook" id="tab-textbook" data-i18n="tabTextbook">📚 Textbook vs Real (60)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="connectors" id="tab-connectors" data-i18n="tabConnectors">🔗 Glue Words (100)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz" data-i18n="tabQuiz">🎮 Quiz · 5 LV</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ═══════════ TAB 1 · PRONUNCIATION: 6 TONES, SPECIAL VOWELS & FINALS (45) ═══════════ -->
+    <section class="panel" id="panel-pron" role="tabpanel" aria-labelledby="tab-pron">
+      <div class="panel-head">
+        <h2 data-i18n="pronTitle">Pronunciation, 6 tones &amp; special vowels — 45 sounds</h2>
+        <p data-i18n="pronSub">6 tones (ngang · huyền · sắc · hỏi · ngã · nặng) · ă â đ ê ô ơ ư · tricky consonants · final sounds · North vs South sounds — with 1.0x / 0.8x / 🔁 3x TTS.</p>
+      </div>
+      <div class="pills" id="prPills" data-i18n-aria="pronG" aria-label="Sound group"></div>
+      <div class="py-detail pr-detail" id="prDetail" aria-live="polite"></div>
+      <div class="py-sec-title"><span data-i18n="pronG">Sound group</span><small id="prCount">45</small></div>
+      <div class="py-grid pr-grid" id="prGrid"></div>
+      <p class="kana-foot" data-i18n="pronFoot"></p>
+    </section>
+
+    <!-- ═══════════ TAB 2 · VOCAB (500 = 10 categories × 50) ═══════════ -->
+    <section class="panel" id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="vocTitle">Vocab — 500 essential words</h2>
+        <p data-i18n="vocSub">10 categories × 50 high-frequency words (500). Tap 🔊 to hear the word, then the example at 1.0x or 0.8x. ⭐ saves for later.</p>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="vocSearch" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="vocSearch" placeholder="Search Vietnamese or your language…" aria-label="Search vocabulary">
+        <button id="vocSearchClear" class="search-clear" type="button" hidden data-i18n-aria="survClear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="pills" id="vocPills" aria-label="Category filter"></div>
+      <div class="cat-banner" id="vocBanner"></div>
+      <div class="hf-row">
+        <button class="hf-btn-lg" type="button" id="vocHandsfree" data-handsfree="vocab" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
+      </div>
+      <div class="list-meta">
+        <span class="count" id="vocCount">500 words</span>
+        <span id="vocHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list" id="vocList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="vocMore" hidden></button></div>
+      <div class="empty" id="vocEmpty" hidden></div>
+    </section>
+
+    <!-- ═══════════ TAB 3 · VIBE SLIDER (50) + RIZZ (30 = 3 vibes × 10) ═══════════ -->
+    <section class="panel" id="panel-vibe" role="tabpanel" aria-labelledby="tab-vibe" hidden>
+      <div class="panel-head">
+        <h2 id="vibeTitleEl" data-i18n="vibeTitle">Vibe Slider — 50 temperature trios</h2>
+        <p id="vibeSubEl" data-i18n="vibeSub">One situation at three temperatures: casual → polite → formal. Drag the slider and hear the difference.</p>
+      </div>
+      <div class="vibe-lab-row">
+        <button class="tq-launch" type="button" id="vibeLabBtn" data-open-vibelab="1" data-i18n="vibeLabBtn">🌡️ Vibe Lab Quiz</button>
+      </div>
+      <div class="seg" role="group" id="vibeSeg" data-i18n-aria="vibeSegAria">
+        <button class="seg-btn is-active" type="button" data-vibe-mode="slider" id="vibeSegSlider" aria-pressed="true" data-i18n="vibeSegSlider">🌡️ Slider · 50</button>
+        <button class="seg-btn" type="button" data-vibe-mode="rizz" id="vibeSegRizz" aria-pressed="false" data-i18n="vibeSegRizz">💘 Rizz · 30</button>
+      </div>
+      <div id="vibeSliderWrap">
+        <div class="pills" id="vibePills" aria-label="Category filter"></div>
+        <div class="cat-banner" id="vibeBanner"></div>
+        <div class="list-meta">
+          <span class="count" id="vibeCount">50</span>
+          <span id="vibeHint" data-i18n="metaHint"></span>
+        </div>
+        <div class="card-list" id="vibeList"></div>
+        <div class="more-row"><button class="more-btn" type="button" id="vibeMore" hidden></button></div>
+        <div class="empty" id="vibeEmpty" hidden></div>
+      </div>
+      <div id="rizzWrap" hidden>
+        <div class="pills" id="rizzPills" aria-label="Vibe filter"></div>
+        <div class="cat-banner" id="rizzBanner"></div>
+        <div class="list-meta">
+          <span class="count" id="rizzCount">30</span>
+          <span id="rizzHint" data-i18n="metaHint"></span>
+        </div>
+        <div class="card-list" id="rizzList"></div>
+        <div class="more-row"><button class="more-btn" type="button" id="rizzMore" hidden></button></div>
+        <div class="empty" id="rizzEmpty" hidden></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 4 · CORE PATTERNS (300 = 3 levels × 100 · 600 examples) ═══════════ -->
+    <section class="panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="patTitle">Core Patterns — 300 formulas</h2>
+        <p data-i18n="patSub">Beginner 100 · Travel/Daily 100 · Polite/Business 100. Swap the slots and speak — every pattern comes with two plug-and-play examples.</p>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔎</span>
+        <input id="patSearch" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="patSearch" placeholder="Search patterns or examples…" aria-label="Search patterns">
+        <button id="patSearchClear" class="search-clear" type="button" hidden data-i18n-aria="survClear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="pills" id="patPills" aria-label="Level filter"></div>
+      <div class="cat-banner" id="patBanner"></div>
+      <div class="hf-row">
+        <button class="hf-btn-lg" type="button" id="patHandsfree" data-handsfree="patterns" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
+      </div>
+      <div class="list-meta">
+        <span class="count" id="patCount">300 patterns</span>
+        <span id="patHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list pat-list" id="patList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="patMore" hidden></button></div>
+      <div class="empty" id="patEmpty" hidden></div>
+    </section>
+
+    <!-- ═══════════ TAB 5 · TRAVEL SURVIVAL (240) + KLOOK PARTNER + EMERGENCY NUMBERS (113 · 114 · 115) ═══════════ -->
+    <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="survTitle">Travel Survival — 240 phrases</h2>
+        <p data-i18n="survSub">9 real-life situations — airport, immigration, hotel, restaurant, taxi, café, shopping, hospital, emergency.</p>
+      </div>
+      <!-- 🎟️ Klook affiliate banner — Adpick link, rel="sponsored", disclosed in the localized notice at the bottom of this panel -->
+      <section class="klook-card" id="klookCard" aria-labelledby="klookTitle">
+        <span class="klook-ico" aria-hidden="true">🎟️</span>
+        <div class="klook-txt">
+          <b id="klookTitle" data-i18n="klookTitle">🎟️ Travel tickets &amp; tours · Klook</b>
+          <small data-i18n="klookSub">Airport trains, attraction tickets, day tours and eSIM — book ahead on Klook.</small>
+        </div>
+        <a class="klook-btn" id="klookBtn" href="https://saleinfo.co.kr/rO5HgH" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook"><span data-i18n="klookBtn">🎟️ Book on Klook ↗</span></a>
+      </section>
+      <!-- 🚨 Emergency numbers — one-tap tel: links (official numbers only: 911 · 999 · 112) -->
+      <section class="emg-bar" id="emgBar" aria-labelledby="emgTitle">
+        <h3 class="emg-title" id="emgTitle" data-i18n="emgTitle">Emergency numbers — tap to call</h3>
+        <div class="emg-grid">
+          <a class="emg-btn emg-113" href="tel:113"><b>113</b><span data-i18n="emg113">Police (113)</span></a>
+          <a class="emg-btn emg-114" href="tel:114"><b>114</b><span data-i18n="emg114">Fire (114)</span></a>
+          <a class="emg-btn emg-115" href="tel:115"><b>115</b><span data-i18n="emg115">Ambulance (115)</span></a>
+        </div>
+        <p class="emg-note" data-i18n="emgNote">Tap to call from your phone. If you are in danger right now, call the local emergency number first.</p>
+      </section>
+      <!-- 🖼️ 9:16 travel emergency wallpaper generator (client-side canvas 1080×1920, zero server) -->
+      <section class="emg-wall" id="emgWall" aria-labelledby="ewTitle">
+        <h3 class="ew-title" id="ewTitle" data-i18n="ewTitle">9:16 travel emergency wallpaper</h3>
+        <p class="ew-sub" data-i18n="ewSub">Lock-screen size (1080×1920) with the emergency numbers, your allergies and your hotel address — saved as a PNG.</p>
+        <div class="ew-opts" id="ewOpts" role="group">
+          <label class="ew-opt"><input type="checkbox" data-ew="peanut"><span data-i18n="ewPeanut">No peanuts</span></label>
+          <label class="ew-opt"><input type="checkbox" data-ew="pork"><span data-i18n="ewPork">No pork</span></label>
+          <label class="ew-opt"><input type="checkbox" data-ew="shellfish"><span data-i18n="ewShellfish">No shellfish</span></label>
+          <label class="ew-opt"><input type="checkbox" data-ew="mild"><span data-i18n="ewMild">Mild · not spicy</span></label>
+          <label class="ew-opt"><input type="checkbox" data-ew="veg"><span data-i18n="ewVeg">Vegetarian</span></label>
+        </div>
+        <input class="ew-input" id="ewPlace" type="text" maxlength="60" autocomplete="off" data-i18n-ph="ewPlacePh" placeholder="Hotel or address (optional)" aria-label="Hotel or address">
+        <div class="ew-acts">
+          <button class="btn-primary ew-gen" type="button" id="ewGenerate" data-i18n="ewGen">Generate wallpaper · save PNG</button>
+        </div>
+        <div class="ew-preview" id="ewPreview" hidden>
+          <img id="ewImg" class="ew-img notranslate" alt="Emergency wallpaper preview" data-i18n-alt="ewPreviewAlt" translate="no">
+          <div class="ew-prev-acts">
+            <a class="btn-primary ew-dl" id="ewDownload" href="#" download="malpop-vietnamese-emergency-wallpaper.png">⬇ <span data-i18n="ewDownload">Download PNG</span></a>
+            <button class="btn-secondary ew-share" type="button" id="ewShare">📤 <span data-i18n="ewShare">Share</span></button>
+          </div>
+        </div>
+      </section>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="survSearch" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="survSearch" placeholder="Search Vietnamese or your language…" aria-label="Search phrases">
+        <button id="survSearchClear" class="search-clear" type="button" hidden data-i18n-aria="survClear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="pills" id="survPills" aria-label="Category filter"></div>
+      <div class="cat-banner" id="survBanner"></div>
+      <div class="hf-row">
+        <button class="hf-btn-lg" type="button" id="survHandsfree" data-handsfree="survival" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
+      </div>
+      <div class="list-meta">
+        <span class="count" id="survCount">240 phrases</span>
+        <span id="survHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list" id="survList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="survMore" hidden></button></div>
+      <div class="empty" id="survEmpty" hidden></div>
+      <p class="aff-note" id="survAffNote" data-i18n="klookNote">Affiliate link: we may earn a small commission at no extra cost to you.</p>
+    </section>
+
+    <!-- ═══════════ TAB 6 · HANOI (NORTH) vs SAIGON (SOUTH) · DA NANG (CENTRAL) (100) ═══════════ -->
+    <section class="panel" id="panel-regional" role="tabpanel" aria-labelledby="tab-regional" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="dialTitle">Hanoi (North) vs Saigon (South) · Da Nang (Central) — 100 comparisons</h2>
+        <p data-i18n="dialSub">Standard Vietnamese vs the North · South · Central dialects. Same meaning, different words — and sounds.</p>
+      </div>
+      <div class="pills" id="dialPills" aria-label="Region filter"></div>
+      <div class="cat-banner" id="dialBanner"></div>
+      <div class="list-meta">
+        <span class="count" id="dialCount">100</span>
+        <span id="dialHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list cmp-list" id="dialList"></div>
+      <div class="empty" id="dialEmpty" hidden data-i18n="dialEmpty">No comparisons in this region yet.</div>
+    </section>
+
+    <!-- ═══════════ TAB 7 · TEXTBOOK VS REAL (60) ═══════════ -->
+    <section class="panel" id="panel-textbook" role="tabpanel" aria-labelledby="tab-textbook" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="textbookTitle">Textbook vs Real Vietnamese — 60 cards</h2>
+        <p data-i18n="textbookSub">What the textbook teaches… and what native speakers actually say. Original lines only.</p>
+      </div>
+      <div class="list-meta">
+        <span class="count" id="textbookCount">60</span>
+        <span id="textbookHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list" id="textbookList"></div>
+    </section>
+
+    <!-- ═══════════ TAB 8 · 🔗 GLUE WORDS 100 (5 categories × 20) ═══════════ -->
+    <section class="panel" id="panel-connectors" role="tabpanel" aria-labelledby="tab-connectors" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="connTitle">Glue Words — 100 pack</h2>
+        <p data-i18n="connSub">nhé · nha · ạ · ơi · quá · lắm · luôn · đấy · nhé ↔ nha… 100 sentence glue words with a beginner one-line meaning and one example.</p>
+      </div>
+      <section class="conn-guide" id="connGuide" aria-label="Glue words guide" hidden></section>
+      <div class="pills" id="connPills" aria-label="Category filter"></div>
+      <div class="cat-banner" id="connBanner"></div>
+      <div class="hf-row">
+        <button class="hf-btn-lg" type="button" id="connHandsfree" data-handsfree="connectors" aria-pressed="false" data-i18n="handsfreeBtn">🎧 Hands-free listening</button>
+      </div>
+      <div class="list-meta">
+        <span class="count" id="connCount">100</span>
+        <span id="connHint" data-i18n="metaHint"></span>
+      </div>
+      <div class="card-list" id="connList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="connMore" hidden></button></div>
+      <div class="empty" id="connEmpty" hidden data-i18n="survEmptyCat">No words in this category yet.</div>
+    </section>
+
+    <!-- ═══════════ TAB 9 · 5-LEVEL QUIZ ═══════════ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div id="quizLevels"></div>
+      <div id="quizPlay" hidden></div>
+      <div id="quizResult" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-brand"><b>Mal<span class="pop">Pop</span></b> Vietnamese v1.0</p>
+    <p class="foot-terms" data-i18n="footTerms">Terms</p>
+    <p class="foot-links">
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+      <span>·</span>
+      <a href="mailto:onviatrading365@gmail.com" data-i18n="footContact">Contact</a>
+    </p>
+    <p class="foot-copy" data-i18n="footCopy">© 2026 Onvia Trading Inc. · MalPop Vietnamese v1.0</p>
+  </footer>
+</div>
+
+<!-- Pro modal -->
+<div class="modal" id="proModal" hidden role="dialog" aria-modal="true" aria-labelledby="proTitle">
+  <div class="modal-backdrop" id="proBackdrop"></div>
+  <div class="sheet" role="document">
+    <button class="sheet-close" id="proCloseBtn" type="button" data-i18n-aria="close" aria-label="Close">✕</button>
+    <div class="sheet-head">
+      <span class="sheet-ico" aria-hidden="true">👑</span>
+      <h2 id="proTitle" data-i18n="proTitle">MalPop Pro</h2>
+      <p data-i18n="proSub">Unlock every PRO word, phrase, pattern, regional card, textbook-vs-real card, vibe set and rizz line.</p>
+    </div>
+    <p class="pro-note" id="proNote"></p>
+    <div class="price-grid">
+      <button class="price-card" type="button" data-plan="monthly" aria-pressed="false">
+        <span class="price-tag" data-i18n="priceMonthly">Monthly</span>
+        <span class="price"><b>$6.99</b><small data-i18n="perMo">/mo</small></span>
+        <span class="price-sub" data-i18n="priceMonthlySub">Cancel anytime</span>
+      </button>
+      <button class="price-card is-selected" type="button" data-plan="yearly" aria-pressed="true">
+        <span class="ribbon" data-i18n="saveBadge">SAVE 40%</span>
+        <span class="price-tag" data-i18n="priceYearly">Yearly</span>
+        <span class="price"><b>$49.99</b><small data-i18n="perYr">/yr</small></span>
+        <span class="price-sub" data-i18n="priceYearlySub">7-day trial at launch · $4.17/mo</span>
+      </button>
+      <button class="price-card price-card-wide" type="button" data-plan="lifetime" aria-pressed="false">
+        <span class="price-tag" data-i18n="priceLifetime">Launch Lifetime</span>
+        <span class="price"><b>$24.99</b><small data-i18n="once">once</small></span>
+        <span class="price-sub" data-i18n="priceLifetimeSub">Launch price · keep forever</span>
+      </button>
+    </div>
+    <button class="btn-primary big pro-cta" id="proCtaBtn" type="button" data-i18n="proCta">Pro opens at Google Play launch</button>
+    <p class="pro-fine" data-i18n="proFine">This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.</p>
+    <button class="qa-link" id="qaToggleBtn" type="button">QA preview: unlock everything on this device</button>
+  </div>
+</div>
+
+<!-- Global instant search (all tabs at once) -->
+<div class="modal" id="gSearchModal" hidden role="dialog" aria-modal="true" aria-labelledby="gSearchTitle">
+  <div class="modal-backdrop" id="gSearchBackdrop"></div>
+  <div class="sheet gs-sheet" role="document">
+    <button class="sheet-close" id="gSearchClose" type="button" data-i18n-aria="close" aria-label="Close">✕</button>
+    <h2 id="gSearchTitle" class="gs-title" data-i18n="gsearchTitle">🔍 Search everything</h2>
+    <div class="search-wrap gs-search-wrap">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="gSearchInput" class="search-input" type="search" inputmode="search" autocomplete="off" spellcheck="false" data-i18n-ph="gsearchPh" placeholder="Search Vietnamese or your language…" aria-label="Search all tabs">
+      <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" data-i18n-aria="micAria" aria-label="Voice search"><span class="mic-ico" aria-hidden="true">🎙️</span><span class="mic-lock" id="micLock" aria-hidden="true">👑</span></button>
+    </div>
+    <p class="mic-status" id="micStatus" aria-live="polite" data-i18n="micHint">🎙️ Tap the mic and say a word</p>
+    <p class="gs-meta" id="gsMeta" aria-live="polite"></p>
+    <div class="gs-results" id="gsResults"></div>
+  </div>
+</div>
+
+<!-- ───────── 🔁 Review Notebook — spaced repetition (1 · 3 · 7 · 14 days) ───────── -->
+<div class="modal" id="srsModal" hidden role="dialog" aria-modal="true" aria-labelledby="srsTitle">
+  <div class="modal-backdrop" data-close="srsModal"></div>
+  <div class="sheet srs-sheet" role="document">
+    <button class="sheet-close" type="button" data-close="srsModal" data-i18n-aria="close" aria-label="Close">✕</button>
+    <span class="rep-kicker" data-i18n="srsKicker">🔁 REVIEW NOTEBOOK · 1 · 3 · 7 · 14 DAYS</span>
+    <h2 class="srs-title" id="srsTitle" data-i18n="srsTitle">Meet it again</h2>
+    <p class="srs-sub" data-i18n="srsSub">Cards you miss or save come back on the right day — 1, 3, 7 and 14 days later.</p>
+    <div id="srsStage"></div>
+  </div>
+</div>
+
+<!-- ───────── 🌡️ Vibe Lab Quiz — active quiz built on the 50 Vibe sets ───────── -->
+<div class="modal" id="vibeLabModal" hidden role="dialog" aria-modal="true" aria-labelledby="tqTitle">
+  <div class="modal-backdrop" data-close="vibeLabModal"></div>
+  <div class="sheet tq-sheet" role="document">
+    <button class="sheet-close" type="button" data-close="vibeLabModal" data-i18n-aria="close" aria-label="Close">✕</button>
+    <span class="rep-kicker" data-i18n="tqKicker">🌡️ VIBE LAB · TEMPERATURE QUIZ</span>
+    <h2 class="tq-title" id="tqTitle" data-i18n="tqTitle">Which temperature is right?</h2>
+    <p class="tq-sub" data-i18n="tqSub">Read the situation, pick the right Vietnamese — misses go straight to your Review Notebook.</p>
+    <div id="tqStage"></div>
+  </div>
+</div>
+
+<!-- 🎧 Hands-free mini player bar (bottom) -->
+<div class="hf-bar" id="hfBar" hidden role="region" aria-label="Hands-free player">
+  <div class="hf-bar-in">
+    <span class="hf-ico" aria-hidden="true">🎧</span>
+    <div class="hf-txt"><b id="hfNow" class="notranslate" lang="vi" translate="no"></b><small id="hfMeta"></small></div>
+    <button class="hf-ctl" id="hfNextBtn" type="button" data-hf-next="1" aria-label="Next">⏭</button>
+    <button class="hf-ctl hf-ctl-stop" id="hfStopBtn" type="button" data-hf-stop="1" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data-pron.js"></script>
+<script src="data-vocab.js"></script>
+<script src="data-patterns.js"></script>
+<script src="data-survival.js"></script>
+<script src="data-textbook.js"></script>
+<script src="data-vibe.js"></script>
+<script src="data-rizz.js"></script>
+<script src="data-regional.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
