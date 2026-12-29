@@ -1,4 +1,4 @@
-/* MalPop Vietnamese — 🧳 Travel Survival extension (+1,760 phrases · 22 new situations × 80 → 2,000 total).
+/* MalPop Vietnamese — 🧳 Travel Survival extension (+1,760 phrases · 22 new situations × 80 · part 1 of 2 → 3,000 total).
    SAMPLE: first 5 phrases of every new situation (110) · PRO: the other 1,650.
    Lazy-loaded (ensurePack("surv")) — never on initial load. Merge: window.MALPOP_VI_SURVIVAL_PACKS.
    Fields: id, cat, en (Vietnamese phrase), tip, tier. 100% original. */

@@ -1,4 +1,4 @@
-/* MalPop Vietnamese — 📚 Vocab Extension (+4,500 words · 15 new categories × 300 → 5,000 total).
+/* MalPop Vietnamese — 📚 Vocab Extension (+4,500 words · 15 new categories × 300 · part 1 of 2 → 6,000 total).
    SAMPLE: first 5 words of every new category (75) · PRO: the other 4,425.
    Lazy-loaded (ensurePack("voc")) — never on initial load. Merge: window.MALPOP_VI_VOCAB_PACKS.
    Fields: id, cat, w, pos, say, tip, ex, m_{en,ko,ja,zh,es,vi,th,de,id,pt}, tier. 100% original. */
