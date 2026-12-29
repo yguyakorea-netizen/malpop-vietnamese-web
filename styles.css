@@ -371,6 +371,7 @@ main { padding: 0 16px 42px; }
 .foot-brand { font-size: 13px; font-weight: 800; color: var(--ink); }
 .foot-brand .pop { color: var(--accent-d); }
 .foot-terms { margin-top: 6px; }
+.foot-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .foot-links { margin-top: 6px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
 .foot-links a { color: var(--accent-d); font-weight: 800; text-decoration: none; }
 .foot-copy { margin-top: 8px; }
