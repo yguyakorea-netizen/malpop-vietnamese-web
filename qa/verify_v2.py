@@ -285,7 +285,7 @@ def run(live=False, report_name='report-v2.txt'):
                 check('Live evidence screenshot saved', os.path.exists(LIVE_SHOT), LIVE_SHOT)
                 v = pg3.evaluate("""() => ({title: document.title, wtxt: (document.querySelector('.wp-txt') || {}).textContent, hero: document.getElementById('heroSub').textContent, og: (document.querySelector('meta[property=\"og:image\"]') || {}).content, desc: (document.querySelector('meta[name=\"description\"]') || {}).content, ver: document.querySelector('.foot-brand') ? document.querySelector('.foot-brand').textContent : ''})""")
                 check('Live page is v2.0 with 11,000 meta', 'v2.0' in (v['wtxt'] or '') and '11,000' in (v['desc'] or '') and 'v2.0' in (v['ver'] or ''), v['wtxt'])
-                check('Live og:image = vi.malpop.com/assets/og-card.png?v=11000', v['og'] == 'https://vi.malpop.com/assets/og-card.png', v['og'])
+                check('Live og:image = vi.malpop.com/assets/og-card.png?v=11000', v['og'] == 'https://vi.malpop.com/assets/og-card.png?v=11000', v['og'])
                 check('Live hero shows 11,000 total', '11,000' in v['hero'], v['hero'][:140])
             b.close()
     finally:
