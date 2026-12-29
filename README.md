@@ -3,6 +3,8 @@
 Real Vietnamese one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · th · fr · de · id · pt`).
 
+> Status: **v2.0 — 🏆 13,000-item global search** · 🔊 free-sample native MP3 159 clips (2026-12-30) · https://vi.malpop.com/ · GitHub Pages (`main`, `/` root)
+
 ## Tabs (9)
 
 | # | Tab | Items | Notes |
@@ -24,12 +26,14 @@ Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Not
 
 ## Files
 
-- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only)
+- `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only, smart `vi-VN` voice picker + free-sample MP3 map `SAMPLE_AUDIO_MAP` for the first SAMPLE cards)
 - `data-pron.js` (45) · `data-vocab.js` (500) · `data-vibe.js` (50) · `data-rizz.js` (30) · `data-patterns.js` (300) · `data-survival.js` (240) · `data-regional.js` (100) · `data-textbook.js` (60) · `data-connectors-100.js` (100, lazy)
 - lazy extension packs (never on initial load): `data-vocab-ext.js` (4,500) · `data-vocab-ext2.js` (1,000) · `data-patterns-ext.js` (2,700) · `data-survival-ext.js` (1,760) · `data-survival-ext2.js` (1,000) · `data-regional-ext.js` (300) · `data-connectors-ext.js` (100) · `data-vibe-ext.js` (50) · `data-rizz-ext.js` (70) · `data-textbook-ext.js` (95)
+- `audio/sample/*.mp3` — **159 native free-sample MP3s** (Kore · 24 kHz mono 48 kbps · loudnorm −16 LUFS · 20/60 ms trim · 1.63 MB): Sounds 6 tones × (head + example) · Vocab 35 categories × (first word + example) · Survival 41 situations × first phrase · Patterns 12 levels × first pattern example · Vibe first set × 3 temperatures · Rizz all 6 · Regional 3 regions × first card × (standard + regional) · Textbook first 2 × (textbook + real) · Glue Words first word of 5 categories — mapped by exact Vietnamese text in `app.js` `SAMPLE_AUDIO_MAP` (159 keys, one per first-exposure text). Mapped text always plays `<audio>` first at 1.0x / 0.8x (playbackRate, also 0.75x), 🔁 3x loop 1.0→0.8→1.0 and MP3-paced handsfree; unmapped text and load failures fall back to the existing smart-voice TTS.
 - `assets/` — 3D Vietnamese-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · 13,000 · v2.0)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpopvietnamese`) · `CNAME` (`vi.malpop.com`) · `robots.txt` · `sitemap.xml`
 - `qa/verify_13000.py` — self-contained Playwright QA for the 13,000-item edition (390×844 + 1280×900, 13,000-item integrity, 10-language translations, lazy loading, live check)
+- `qa/verify_smart_voice.py` — smart voice picker QA (20 checks, local + `--live`)
 - `qa/verify_v2.py` — previous-edition v2.0 QA archived (kept for reference)
 - `qa/verify_site.py` — v1.0 QA archived (kept for reference)
 

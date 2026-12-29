@@ -3,7 +3,9 @@
    Data files: data-pron.js (45 · 6 tones, special vowels, final sounds) · data-vocab.js (500 · 10 categories) · data-vibe.js (50) · data-rizz.js (30) ·
    data-patterns.js (300 = 3 levels × 100 · 600 examples) · data-survival.js (240, 9 situations + Klook affiliate banner) ·
    data-regional.js (100, Hanoi (North) vs Saigon (South) · Da Nang (Central)) · data-textbook.js (60) · data-connectors-100.js lazy (100) ·
-   TTS: Web Speech API (vi-VN + 10 UI-locale voices for hands-free meanings). */
+   TTS: 2026-12-30 MP3-first — 159 free-sample clips (audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Kore) for
+   Sounds 6 tones / Vocab 35 cats / Survival 41 situations / Patterns 12 levels / Vibe · Rizz · Regional · Textbook · Glue first-exposure
+   cards (playbackRate 1.0x / 0.8x / 0.75x) → Web Speech API smart-voice fallback (vi-VN + 10 UI-locale voices for hands-free meanings). */
 (function () {
   'use strict';
 
@@ -345,6 +347,264 @@
     });
   }
 
+  /* ═══════════════ 🔊 Native sample MP3 — MP3-first playback + speechSynthesis fallback (2026-12-30 · 159 clips) ═══════════════ */
+  var SAMPLE_AUDIO_MAP = {
+    "ngang": "audio/sample/snd-tones-01-head.mp3",
+    "Ma ơi, con sợ quá!": "audio/sample/snd-tones-01-ex1.mp3",
+    "huyền": "audio/sample/snd-tones-02-head.mp3",
+    "Tôi đói mà không có tiền.": "audio/sample/snd-tones-02-ex1.mp3",
+    "sắc": "audio/sample/snd-tones-03-head.mp3",
+    "Má tôi nấu ăn rất ngon.": "audio/sample/snd-tones-03-ex1.mp3",
+    "hỏi": "audio/sample/snd-tones-04-head.mp3",
+    "Ngôi mả nằm sau nhà.": "audio/sample/snd-tones-04-ex1.mp3",
+    "ngã": "audio/sample/snd-tones-05-head.mp3",
+    "Con mã đẹp quá!": "audio/sample/snd-tones-05-ex1.mp3",
+    "nặng": "audio/sample/snd-tones-06-head.mp3",
+    "Ruộng mạ xanh mướt.": "audio/sample/snd-tones-06-ex1.mp3",
+    "xin chào": "audio/sample/voc-greet-01.mp3",
+    "Xin chào, tôi đến từ Hàn Quốc.": "audio/sample/voc-greet-01-ex.mp3",
+    "bây giờ": "audio/sample/voc-time-01.mp3",
+    "Bây giờ là mấy giờ?": "audio/sample/voc-time-01-ex.mp3",
+    "phở": "audio/sample/voc-food-01.mp3",
+    "Sáng nay mình ăn một bát phở bò.": "audio/sample/voc-food-01-ex.mp3",
+    "sân bay": "audio/sample/voc-travel-01.mp3",
+    "Sân bay Nội Bài cách trung tâm Hà Nội ba mươi cây số.": "audio/sample/voc-travel-01-ex.mp3",
+    "công việc": "audio/sample/voc-work-01.mp3",
+    "Công việc hôm nay bận quá.": "audio/sample/voc-work-01-ex.mp3",
+    "điện thoại thông minh": "audio/sample/voc-tech-01.mp3",
+    "Chiếc điện thoại thông minh này chụp ảnh rất đẹp.": "audio/sample/voc-tech-01-ex.mp3",
+    "vui": "audio/sample/voc-feel-01.mp3",
+    "Hôm nay mình rất vui.": "audio/sample/voc-feel-01-ex.mp3",
+    "nhà": "audio/sample/voc-home-01.mp3",
+    "Nhà mình ở gần công viên.": "audio/sample/voc-home-01-ex.mp3",
+    "đầu": "audio/sample/voc-body-01.mp3",
+    "Đầu mình hơi nhức rồi.": "audio/sample/voc-body-01-ex.mp3",
+    "đi": "audio/sample/voc-verb-01.mp3",
+    "Chiều nay mình đi Hà Nội.": "audio/sample/voc-verb-01-ex.mp3",
+    "áo sơ mi": "audio/sample/voc-clothes-001.mp3",
+    "Tôi mặc áo sơ mi trắng đi làm mỗi thứ Hai.": "audio/sample/voc-clothes-001-ex.mp3",
+    "cửa hàng": "audio/sample/voc-shop-001.mp3",
+    "Cửa hàng này mở cửa đến mười giờ đêm.": "audio/sample/voc-shop-001-ex.mp3",
+    "tiền": "audio/sample/voc-money-001.mp3",
+    "Tôi để tiền trong ví cho an toàn.": "audio/sample/voc-money-001-ex.mp3",
+    "thời tiết": "audio/sample/voc-nature-001.mp3",
+    "Thời tiết hôm nay dễ chịu ghê.": "audio/sample/voc-nature-001-ex.mp3",
+    "thể thao": "audio/sample/voc-sport-001.mp3",
+    "Tôi thích xem các môn thể thao vào cuối tuần.": "audio/sample/voc-sport-001-ex.mp3",
+    "nghệ thuật": "audio/sample/voc-arts-001.mp3",
+    "Nghệ thuật giúp đời sống tinh thần phong phú.": "audio/sample/voc-arts-001-ex.mp3",
+    "học sinh": "audio/sample/voc-school-001.mp3",
+    "Học sinh đến trường lúc bảy giờ.": "audio/sample/voc-school-001-ex.mp3",
+    "xe máy": "audio/sample/voc-car-001.mp3",
+    "Xe máy là phương tiện phổ biến ở Việt Nam.": "audio/sample/voc-car-001-ex.mp3",
+    "thành phố": "audio/sample/voc-city-001.mp3",
+    "Thành phố này về đêm rất nhộn nhịp.": "audio/sample/voc-city-001-ex.mp3",
+    "động vật": "audio/sample/voc-animals-001.mp3",
+    "Trong vườn thú có nhiều loại động vật.": "audio/sample/voc-animals-001-ex.mp3",
+    "nhà bếp": "audio/sample/voc-kitchen-001.mp3",
+    "Nhà bếp nhỏ nhưng đầy đủ dụng cụ.": "audio/sample/voc-kitchen-001-ex.mp3",
+    "to": "audio/sample/voc-adj-001.mp3",
+    "Căn nhà này khá to so với khu phố.": "audio/sample/voc-adj-001-ex.mp3",
+    "cười": "audio/sample/voc-verb2-001.mp3",
+    "Cả lớp cười vang khi thầy kể chuyện vui.": "audio/sample/voc-verb2-001-ex.mp3",
+    "gia đình": "audio/sample/voc-social-001.mp3",
+    "Gia đình tôi có bốn thành viên.": "audio/sample/voc-social-001-ex.mp3",
+    "thói quen": "audio/sample/voc-routine-001.mp3",
+    "Đọc sách trước khi ngủ là thói quen của tôi.": "audio/sample/voc-routine-001-ex.mp3",
+    "triệu chứng": "audio/sample/voc-health-001.mp3",
+    "Triệu chứng đầu tiên là ho và mệt mỏi.": "audio/sample/voc-health-001-ex.mp3",
+    "luật sư": "audio/sample/voc-law-001.mp3",
+    "Luật sư của tôi đọc kỹ hợp đồng trước khi tôi ký.": "audio/sample/voc-law-001-ex.mp3",
+    "lúa nếp": "audio/sample/voc-farm-001.mp3",
+    "Mẹ nấu xôi bằng lúa nếp vừa gặt.": "audio/sample/voc-farm-001-ex.mp3",
+    "tua-vít": "audio/sample/voc-tools-001.mp3",
+    "Tôi mượn tua-vít để tháo nắp ổ điện.": "audio/sample/voc-tools-001-ex.mp3",
+    "trẻ sơ sinh": "audio/sample/voc-kids-001.mp3",
+    "Bệnh viện chăm sóc trẻ sơ sinh trong lồng kính.": "audio/sample/voc-kids-001-ex.mp3",
+    "nhà báo": "audio/sample/voc-media-001.mp3",
+    "Nhà báo viết bài về ô nhiễm sông.": "audio/sample/voc-media-001-ex.mp3",
+    "lễ cưới": "audio/sample/voc-wedding-001.mp3",
+    "Lễ cưới bắt đầu lúc chín giờ sáng.": "audio/sample/voc-wedding-001-ex.mp3",
+    "chùa chiền": "audio/sample/voc-temple-001.mp3",
+    "Chùa chiền mọc lên khắp vùng quê.": "audio/sample/voc-temple-001-ex.mp3",
+    "lung linh": "audio/sample/voc-onoma-001.mp3",
+    "Đèn lồng lung linh trong đêm hội.": "audio/sample/voc-onoma-001-ex.mp3",
+    "cái": "audio/sample/voc-counting-001.mp3",
+    "Tôi mua hai cái ghế nhựa cho ban công.": "audio/sample/voc-counting-001-ex.mp3",
+    "Xin lỗi, quầy làm thủ tục của hãng này ở đâu ạ?": "audio/sample/sv-airport-01.mp3",
+    "Tôi đến Việt Nam để du lịch.": "audio/sample/sv-immigration-01.mp3",
+    "Tôi có đặt phòng trước ạ.": "audio/sample/sv-hotel-01.mp3",
+    "Cho mình xem thực đơn với.": "audio/sample/sv-restaurant-01.mp3",
+    "Tôi muốn đặt một chiếc Grab về khách sạn.": "audio/sample/sv-transport-01.mp3",
+    "Cho mình một ly cà phê sữa đá.": "audio/sample/sv-cafe-01.mp3",
+    "Cái này bao nhiêu tiền ạ?": "audio/sample/sv-shopping-01.mp3",
+    "Tôi cần gặp bác sĩ.": "audio/sample/sv-hospital-01.mp3",
+    "Giúp tôi với!": "audio/sample/sv-emergency-01.mp3",
+    "Cho tôi mua một vé tàu đi Huế.": "audio/sample/sv-train-01.mp3",
+    "Tàu điện ngầm gần nhất ở đâu ạ?": "audio/sample/sv-metro-01.mp3",
+    "Xin lỗi, đường ra chợ đi hướng nào ạ?": "audio/sample/sv-direction-01.mp3",
+    "Nhà thuốc này có mở buổi tối không?": "audio/sample/sv-pharmacy-01.mp3",
+    "Tôi muốn trình báo mất túi xách.": "audio/sample/sv-police-01.mp3",
+    "Chi nhánh ngân hàng gần nhất ở đâu?": "audio/sample/sv-bank-01.mp3",
+    "Tôi muốn mua sim điện thoại du lịch.": "audio/sample/sv-phone-01.mp3",
+    "Chỗ cắm trại gần đây ở đâu ạ?": "audio/sample/sv-outdoor-01.mp3",
+    "Tôi muốn mua vé vào bảo tàng.": "audio/sample/sv-sights-01.mp3",
+    "Tiệm giặt ủi gần nhất ở đâu?": "audio/sample/sv-errands-01.mp3",
+    "Cái áo này có size lớn hơn không?": "audio/sample/sv-clothes-01.mp3",
+    "Tôi muốn đặt lịch khám bác sĩ.": "audio/sample/sv-doctor-01.mp3",
+    "Tôi muốn xin thêm khăn tắm.": "audio/sample/sv-hotelstay-01.mp3",
+    "Tôi muốn thuê ô tô tự lái.": "audio/sample/sv-cardrive-01.mp3",
+    "Tôi cần xuất trình hộ chiếu ở đâu?": "audio/sample/sv-security-01.mp3",
+    "Bạn đến từ đâu?": "audio/sample/sv-friends-01.mp3",
+    "Tôi muốn đặt lịch họp vào sáng mai.": "audio/sample/sv-work-01.mp3",
+    "Tôi muốn đăng ký nhập học cho con.": "audio/sample/sv-school-01.mp3",
+    "Hôm nay trời có mưa không?": "audio/sample/sv-weather-01.mp3",
+    "Bây giờ là mấy giờ rồi?": "audio/sample/sv-time-01.mp3",
+    "Tôi muốn mua vé xem múa rối nước.": "audio/sample/sv-culture-01.mp3",
+    "Sân cầu lông gần nhất ở đâu?": "audio/sample/sv-sports-01.mp3",
+    "Ở đây có quán bar nào mở khuya không?": "audio/sample/sv-nightlife-01.mp3",
+    "Cho tôi xem bảng giá gửi bưu phẩm.": "audio/sample/sv-post-01.mp3",
+    "Tôi muốn thuê một căn hộ gần trung tâm.": "audio/sample/sv-rent-01.mp3",
+    "Tôi muốn cắt tóc.": "audio/sample/sv-salon-01.mp3",
+    "Vé tàu đi đảo Phú Quốc còn không?": "audio/sample/sv-boat-01.mp3",
+    "Chùa này tên là gì?": "audio/sample/sv-temple-01.mp3",
+    "Tôi muốn đặt đồ ăn giao tận nhà.": "audio/sample/sv-delivery-01.mp3",
+    "Có tai nạn ở đây, gọi cấp cứu giúp!": "audio/sample/sv-accident-01.mp3",
+    "Tôi muốn làm căn cước công dân.": "audio/sample/sv-paperwork-01.mp3",
+    "Chúc mừng đám cưới của bạn nhé!": "audio/sample/sv-wedding-01.mp3",
+    "Tôi là Nam.": "audio/sample/pt-b-01-ex1.mp3",
+    "Xin lỗi, nhà ga ở đâu ạ?": "audio/sample/pt-t-01-ex1.mp3",
+    "Kính chào quý vị đại biểu.": "audio/sample/pt-p-01-ex1.mp3",
+    "Xin lỗi, nhà ga có mở cửa hôm nay không?": "audio/sample/pt-qu-001-ex1.mp3",
+    "Thật ra, quyển sách này hay hơn.": "audio/sample/pt-op-001-ex1.mp3",
+    "Hôm qua tôi đến quán phở để ăn một tô phở nên thấy vui.": "audio/sample/pt-st-001-ex1.mp3",
+    "Tối nay mình ăn một tô phở ở quán phở nhé?": "audio/sample/pt-so-001-ex1.mp3",
+    "Tôi sẽ gửi báo cáo sáng mai.": "audio/sample/pt-wo-001-ex1.mp3",
+    "Tôi hay thấy vui vào buổi sáng ở nhà.": "audio/sample/pt-em-001-ex1.mp3",
+    "Tôi muốn mua cái áo vì nó rẻ.": "audio/sample/pt-sh-001-ex1.mp3",
+    "Tôi bị đau đầu từ hôm qua nên phải đến bệnh viện.": "audio/sample/pt-he-001-ex1.mp3",
+    "Tôi sẽ nhắn tin cho bạn ở nhà bây giờ.": "audio/sample/pt-ph-001-ex1.mp3",
+    "Ơ bạn! Lâu quá không gặp!": "audio/sample/vb-greeting-01-lv0.mp3",
+    "Chào anh/chị, lâu rồi không gặp! Anh/chị khỏe không ạ?": "audio/sample/vb-greeting-01-lv1.mp3",
+    "Xin chào anh/chị, thật vui được gặp lại anh/chị ạ.": "audio/sample/vb-greeting-01-lv2.mp3",
+    "Nụ cười của bạn làm ngày của mình tươi hơn.": "audio/sample/rz-cute-01.mp3",
+    "Bạn là phần đẹp nhất của ngày hôm nay.": "audio/sample/rz-cute-02.mp3",
+    "Hôm nào mình đi uống cà phê nhé?": "audio/sample/rz-smooth-01.mp3",
+    "Cuối tuần này bạn có kế hoạch gì chưa?": "audio/sample/rz-smooth-02.mp3",
+    "Tối nay rất vui khi được trò chuyện cùng anh/chị.": "audio/sample/rz-classy-01.mp3",
+    "Anh/chị có suy nghĩ rất sắc sảo.": "audio/sample/rz-classy-02.mp3",
+    "Ba tôi làm nông dân.": "audio/sample/rg-north-01-us.mp3",
+    "Bố tôi làm nông dân.": "audio/sample/rg-north-01-other.mp3",
+    "Bố tôi lái xe.": "audio/sample/rg-south-01-us.mp3",
+    "Ba tôi chạy xe.": "audio/sample/rg-south-01-other.mp3",
+    "Ở đâu vậy?": "audio/sample/rg-central-01-us.mp3",
+    "Ở mô rứa?": "audio/sample/rg-central-01-other.mp3",
+    "Xin chào. Bạn có khỏe không?": "audio/sample/tb-01-tb.mp3",
+    "Chào bạn, khỏe không?": "audio/sample/tb-01-real.mp3",
+    "Tạm biệt. Hẹn gặp lại vào ngày mai.": "audio/sample/tb-02-tb.mp3",
+    "Thôi, mai gặp nha!": "audio/sample/tb-02-real.mp3",
+    "nhưng": "audio/sample/gw-001.mp3",
+    "rất": "audio/sample/gw-021.mp3",
+    "nhé": "audio/sample/gw-041.mp3",
+    "nhé ↔ nha": "audio/sample/gw-061.mp3",
+    "trước hết": "audio/sample/gw-081.mp3"
+  };
+  var sampleAudio = { el: null, token: 0, playing: null, last: null };
+  function isViLang(lang) { return /^vi(-|$)/i.test(String(lang || 'vi-VN')); }
+  function sampleAudioFile(text) {
+    var s = String(text == null ? '' : text);
+    if (SAMPLE_AUDIO_MAP[s]) return SAMPLE_AUDIO_MAP[s];
+    var k = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    return SAMPLE_AUDIO_MAP[k] || null;
+  }
+  function stopSampleAudio() {
+    sampleAudio.token++;
+    sampleAudio.playing = null;
+    if (sampleAudio.el) {
+      try { sampleAudio.el.onended = null; sampleAudio.el.onerror = null; sampleAudio.el.pause(); } catch (e) {}
+      try { sampleAudio.el.currentTime = 0; } catch (e) {}
+    }
+  }
+  function sampleAudioPlay(text, rate, onEnd, onFail, keepLoop) {
+    var file = sampleAudioFile(text);
+    if (!file) return false;
+    rate = rate || 1;
+    try {
+      if (loop.active && !keepLoop) stopLoop(true);
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      if (!sampleAudio.el) {
+        var a = new window.Audio();
+        a.preload = 'auto';
+        sampleAudio.el = a;
+      }
+      var el = sampleAudio.el;
+      var tok = ++sampleAudio.token;
+      var done = false;
+      el.onended = function () { if (done || tok !== sampleAudio.token) return; done = true; sampleAudio.playing = null; if (onEnd) onEnd('done'); };
+      el.onerror = function () { if (done || tok !== sampleAudio.token) return; done = true; sampleAudio.playing = null; if (onFail) onFail('error'); };
+      try { el.pause(); } catch (e) {}
+      el.src = file;
+      try {
+        el.playbackRate = rate; el.defaultPlaybackRate = rate;
+        el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true;
+      } catch (e) {}
+      el.onloadedmetadata = function () { try { el.playbackRate = rate; } catch (e) {} };
+      sampleAudio.playing = { text: String(text), file: file, rate: rate };
+      sampleAudio.last = { text: String(text), file: file, rate: rate, t: Date.now() };
+      var p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          if (tok === sampleAudio.token) { try { el.playbackRate = rate; } catch (e) {} }
+        }, function () {
+          if (done || tok !== sampleAudio.token) return;
+          done = true; sampleAudio.playing = null;
+          if (onFail) onFail('error');
+        });
+      } else { try { el.playbackRate = rate; } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+  /* ── smart-voice Web Speech path (kept intact: exact-locale › quality ranking) — used for unmapped text and as MP3 fallback ── */
+  function speakTTS(text, rate, lang) {
+    rate = rate || 1;
+    lang = lang || 'vi-VN';
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      showToast(t('ttsUnsupported'));
+      return false;
+    }
+    try {
+      if (loop.active) stopLoop(true);
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text));
+      u.lang = lang;
+      u.rate = rate;
+      u.pitch = 1;
+      applyVoice(u, lang);
+      u.onerror = function () {};
+      window.speechSynthesis.speak(u);
+      questStep('listen');
+      return true;
+    } catch (e) { return false; }
+  }
+  /* One phrase for the 3x loop: native MP3 first (kept alive by the loop), speechSynthesis fallback on failure. */
+  function speakOnce(text, rate, lang, onEnd) {
+    if (isViLang(lang) && sampleAudioFile(text)) {
+      if (sampleAudioPlay(text, rate, onEnd, function () { speakRaw(text, rate, lang, onEnd); }, true)) return true;
+    }
+    speakRaw(text, rate, lang, onEnd);
+    return false;
+  }
+  function speak(text, rate, lang) {
+    rate = rate || 1;
+    lang = lang || 'vi-VN';
+    if (isViLang(lang) && sampleAudioFile(text) && sampleAudioPlay(text, rate, null, function () { speakTTS(text, rate, lang); })) {
+      questStep('listen');
+      return true;
+    }
+    return speakTTS(text, rate, lang);
+  }
+  /* ── /Native sample MP3 ── */
+
   /* ═══════════════ TTS (Web Speech API — smart voice ranking: exact locale › quality · safe fallback) ═══════════════ */
   var voiceCache = {};
   var voiceNoticeShown = false;
@@ -413,27 +673,6 @@
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.addEventListener('voiceschanged', function () { voiceCache = {}; }); } catch (e) {}
   }
-  function speak(text, rate, lang) {
-    rate = rate || 1;
-    lang = lang || 'vi-VN';
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
-      showToast(t('ttsUnsupported'));
-      return false;
-    }
-    try {
-      if (loop.active) stopLoop(true);
-      window.speechSynthesis.cancel();
-      var u = new window.SpeechSynthesisUtterance(String(text));
-      u.lang = lang;
-      u.rate = rate;
-      u.pitch = 1;
-      applyVoice(u, lang);
-      u.onerror = function () {};
-      window.speechSynthesis.speak(u);
-      questStep('listen');
-      return true;
-    } catch (e) { return false; }
-  }
   function pulse(btn) {
     if (!btn) return;
     btn.classList.add('is-playing');
@@ -461,6 +700,7 @@
     loop.active = false;
     clearLoopTimers();
     resetLoopBtn();
+    stopSampleAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function speakRaw(text, rate, lang, onEnd) {
@@ -476,7 +716,7 @@
   function speakLoop3(text, btn) {
     if (loop.active && loop.btn === btn) { stopLoop(); return; }
     stopLoop(true);
-    if (!loopSupported()) { showToast(t('ttsUnsupported')); return; }
+    if (!loopSupported() && !sampleAudioFile(text)) { showToast(t('ttsUnsupported')); return; }
     var my = ++loop.token;
     loop.active = true; loop.btn = btn;
     btn.classList.add('is-looping');
@@ -504,7 +744,7 @@
         var wait = window.setTimeout(function () { if (loop.token === my) step(); }, 280);
         loop.timers.push(wait);
       }
-      speakRaw(text, rate, 'vi-VN', next);
+      speakOnce(text, rate, 'vi-VN', next);
       var est = Math.min(12000, 900 + String(text).length * 230 / rate);
       fb = window.setTimeout(next, est);
       loop.timers.push(fb);
@@ -2991,6 +3231,7 @@
     hf.token++;
     hf.active = false;
     if (hf.timer) { window.clearTimeout(hf.timer); hf.timer = 0; }
+    stopSampleAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     hfUpdateBar();
     $$('[data-handsfree]').forEach(function (b) { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); });
@@ -3012,14 +3253,43 @@
     hfUpdateBar();
     var wait = function (ms, fn) { hf.timer = window.setTimeout(function () { if (hf.token === token && hf.active) fn(); }, ms); };
     var dur = function (text, rate) { return Math.max(900, Math.min(9000, String(text).length * 55 / rate)); };
-    hfSpeak(cur.en, 1, 'vi-VN', token);
-    wait(dur(cur.en, 1) + HF_GAP, function () {
-      hfSpeak(cur.mean, 1, cur.meaningLang || 'en-US', token);
-      wait(dur(cur.mean, 1) + HF_GAP, function () {
-        hfSpeak(cur.en, 0.8, 'vi-VN', token);
-        wait(dur(cur.en, 0.8) + 250, function () {
-          hf.idx++;
-          hfNext(token);
+    // Say one line: a mapped Vietnamese line plays its native sample MP3 (<audio>, playbackRate 1.0x / 0.8x) and advances on real end;
+    // everything else (meanings, unmapped lines, MP3 failure) uses TTS with the existing duration estimate.
+    function say(text, rate, lang, next) {
+      lang = lang || 'vi-VN';
+      if (isViLang(lang) && sampleAudioFile(text)) {
+        var fired = false, guard = 0;
+        var go = function () {
+          if (fired || hf.token !== token) return;
+          fired = true; if (guard) { window.clearTimeout(guard); guard = 0; }
+          next();
+        };
+        var started = sampleAudioPlay(text, rate, go, function () {
+          if (fired || hf.token !== token) return;
+          fired = true; if (guard) { window.clearTimeout(guard); guard = 0; }
+          hfSpeak(text, rate, lang, token);
+          wait(dur(text, rate) + 60, next);
+        }, true);
+        if (started) {
+          guard = window.setTimeout(go, Math.max(2500, dur(text, rate) * 2 + 2000));
+          hf.timer = guard;
+          return;
+        }
+      }
+      hfSpeak(text, rate, lang, token);
+      wait(dur(text, rate), next);
+    }
+    say(cur.en, 1, 'vi-VN', function () {
+      wait(HF_GAP, function () {
+        say(cur.mean, 1, cur.meaningLang || 'en-US', function () {
+          wait(HF_GAP, function () {
+            say(cur.en, 0.8, 'vi-VN', function () {
+              wait(250, function () {
+                hf.idx++;
+                hfNext(token);
+              });
+            });
+          });
         });
       });
     });
@@ -3064,6 +3334,7 @@
     if (!hf.active) return;
     var token = hf.token;
     if (hf.timer) { window.clearTimeout(hf.timer); hf.timer = 0; }
+    stopSampleAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     hf.idx++;
     hfNext(token);
@@ -3614,6 +3885,23 @@
     speak: speak,
     speakLoop3: speakLoop3,
     stopLoop: stopLoop,
+    sampleAudioMap: SAMPLE_AUDIO_MAP,
+    sampleAudioFile: sampleAudioFile,
+    sampleAudioPlay: sampleAudioPlay,
+    stopSampleAudio: stopSampleAudio,
+    sampleAudioState: function () {
+      var el = sampleAudio.el;
+      return {
+        last: sampleAudio.last, playing: sampleAudio.playing,
+        src: el ? (el.currentSrc || el.src || '') : '',
+        rate: el ? el.playbackRate : 0,
+        dur: el ? el.duration : 0,
+        time: el ? el.currentTime : 0,
+        paused: el ? el.paused : true,
+        ended: el ? el.ended : false,
+        err: el && el.error ? el.error.code : 0
+      };
+    },
     openPro: openPro,
     startQuiz: startQuiz,
     vocabData: vocabData,

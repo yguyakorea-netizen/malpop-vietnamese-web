@@ -119,7 +119,7 @@ def ctx_with_fake(b, voices, viewport=(390, 844)):
 
 def first_speak_click(pg):
     pg.wait_for_function("() => Array.from(document.querySelectorAll('[data-speak]')).some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })", timeout=8000)
-    okc = pg.evaluate("() => { const el = Array.from(document.querySelectorAll('[data-speak]')).find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); if (!el) return false; el.scrollIntoView({ block: 'center' }); el.click(); return true; }")
+    okc = pg.evaluate("() => { const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const free = e => !(window.MalPopVI && MalPopVI.sampleAudioFile && MalPopVI.sampleAudioFile(e.getAttribute('data-speak'))); const els = Array.from(document.querySelectorAll('[data-speak]')); const el = els.find(e => vis(e) && free(e)) || els.find(vis); if (!el) return false; el.scrollIntoView({ block: 'center' }); el.click(); return true; }")
     pg.wait_for_timeout(200)
     return okc
 
