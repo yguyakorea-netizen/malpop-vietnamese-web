@@ -252,7 +252,7 @@
     voc: { srcs: ['data-vocab-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_VOCAB_PACKS && window.MALPOP_VI_VOCAB_PACKS.length); } },
     vb: { srcs: ['data-vibe-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_VIBE_PACKS && window.MALPOP_VI_VIBE_PACKS.length); } },
     rz: { srcs: ['data-rizz-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_RIZZ_PACKS && window.MALPOP_VI_RIZZ_PACKS.length); } },
-    pat: { srcs: ['data-patterns-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_PATTERNS_PACKS && window.MALPOP_VI_PATTERNS_PACKS.length); } },
+    pat: { srcs: ['data-patterns-ext.js?v=201'], test: function () { return !!(window.MALPOP_VI_PATTERNS_PACKS && window.MALPOP_VI_PATTERNS_PACKS.length); } },
     surv: { srcs: ['data-survival-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_SURVIVAL_PACKS && window.MALPOP_VI_SURVIVAL_PACKS.length); } },
     rg: { srcs: ['data-regional-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_REGIONAL_PACKS && window.MALPOP_VI_REGIONAL_PACKS.length); } },
     tb: { srcs: ['data-textbook-ext.js?v=200'], test: function () { return !!(window.MALPOP_VI_TEXTBOOK_PACKS && window.MALPOP_VI_TEXTBOOK_PACKS.length); } }
