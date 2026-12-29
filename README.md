@@ -1,4 +1,4 @@
-# MalPop Vietnamese — vi.malpop.com (v2.0 · 11,000 items)
+# MalPop Vietnamese — vi.malpop.com (v2.0 · 13,000 items)
 
 Real Vietnamese one pop at a time — a mobile-first, zero-build static web app for **10 learner UI languages**
 (`en · ko · ja · zh · es · th · fr · de · id · pt`).
@@ -8,36 +8,37 @@ Real Vietnamese one pop at a time — a mobile-first, zero-build static web app 
 | # | Tab | Items | Notes |
 |---|-----|-------|-------|
 | 1 | 🔤 Sounds — 6 tones · special vowels & đ · finals | 45 | 5 groups × 9: six tones (ngang · huyền · sắc · hỏi · ngã · nặng) · ă · â · đ · ê · ô · ơ · ư · tricky consonants · final sounds · North vs South sounds · 1.0x / 0.8x / 🔁 3x TTS |
-| 2 | 📚 Vocab | 5,000 | 500 core words (10 × 50) + 15 themed packs × 300 (lazy `data-vocab-ext.js`) · 125 SAMPLE / 4,875 PRO · 10-language meanings |
+| 2 | 📚 Vocab | 6,000 | 500 core words (10 × 50) + 15 themed packs × 300 (lazy `data-vocab-ext.js`) + 10 new packs × 100 (lazy `data-vocab-ext2.js`: 🩺 health · ⚖️ law · 🌾 farm · 🛠️ tools · 🧸 kids · 📰 media · 💍 wedding · 🛕 temple · 💥 onoma · 🧮 counting) · 175 SAMPLE / 5,825 PRO · 10-language meanings |
 | 3 | 🌡️ Vibe + 💘 Rizz + Vibe Lab Quiz | 100 + 100 | 20 categories × 5 temperature trios (lazy `data-vibe-ext.js`) · 3 rizz vibes × 33–34 (lazy `data-rizz-ext.js`) |
 | 4 | 🧩 Core Patterns | 3,000 | 12 levels · 120 SAMPLE / 2,880 PRO · 6,000 examples · 9 new levels (lazy `data-patterns-ext.js`): questions · opinion · storytelling · social · work · feelings · shopping · health · phone |
-| 5 | 🧳 Travel Survival | 2,000 | 31 situations — 9 base + 22 new × 80 (lazy `data-survival-ext.js`: train · metro · directions · pharmacy · police · bank · phone · outdoors · sights · errands · clothes · doctor · hotelstay · cardrive · security · friends · work · school · weather · time · culture · sports) · top 🚨 `tel:` bar 113 · 114 · 115 · 9:16 emergency wallpaper |
+| 5 | 🧳 Travel Survival | 3,000 | 41 situations — 9 base + 22 × 80 (lazy `data-survival-ext.js`: train · metro · directions · pharmacy · police · bank · phone · outdoors · sights · errands · clothes · doctor · hotelstay · cardrive · security · friends · work · school · weather · time · culture · sports) + 10 × 100 (lazy `data-survival-ext2.js`: 🍸 nightlife · 📦 post · 🏠 rent · 💇 salon · 🚤 boat · 🛕 temple · 🛵 delivery · 🚨 accident · 🧾 paperwork · 💒 wedding) · top 🚨 `tel:` bar 113 · 114 · 115 · 9:16 emergency wallpaper |
 | 6 | 🌍 Hanoi (North) vs Saigon (South) · Da Nang (Central) | 400 | North 134 · South 133 · Central 133 (lazy `data-regional-ext.js` +300) |
 | 7 | 📚 Textbook vs Real | 155 | 12 SAMPLE / 143 PRO (lazy `data-textbook-ext.js` +95) |
 | 8 | 🔗 Glue Words | 200 | lazy `data-connectors-100.js` + `data-connectors-ext.js` · connectors · adverbs · fillers · North↔South pairs (nhé↔nha · vừng↔mè…) · linking phrases (5 × 40) · easy meaning in 10 languages |
 | 9 | 🎮 Survival Quiz | 5 levels × 8 Q | vocabulary → café & shopping → travel & hotel → North vs South vs Central → textbook vs real |
 
 Plus: 🔥 Daily 3-Min Quest + flame calendar (weekly freeze) · 🔁 Review Notebook (SRS 1·3·7·14 days) ·
-🎧 Handsfree listening · 🔍 Global search (**11,000** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
+🎧 Handsfree listening · 🔍 Global search (**13,000** items) · 🎙️ Pro mic voice search · cream `#FBF5EA` light-only theme.
 
-### 11,000 = 45 + 5,000 + 100 + 100 + 3,000 + 2,000 + 400 + 155 + 200
+### 13,000 = 45 + 6,000 + 100 + 100 + 3,000 + 3,000 + 400 + 155 + 200
 
 ## Files
 
 - `index.html`, `styles.css`, `app.js` — UI + logic (vanilla JS, no CDN, Web Speech API only)
 - `data-pron.js` (45) · `data-vocab.js` (500) · `data-vibe.js` (50) · `data-rizz.js` (30) · `data-patterns.js` (300) · `data-survival.js` (240) · `data-regional.js` (100) · `data-textbook.js` (60) · `data-connectors-100.js` (100, lazy)
-- lazy extension packs (never on initial load): `data-vocab-ext.js` (4,500) · `data-patterns-ext.js` (2,700) · `data-survival-ext.js` (1,760) · `data-regional-ext.js` (300) · `data-connectors-ext.js` (100) · `data-vibe-ext.js` (50) · `data-rizz-ext.js` (70) · `data-textbook-ext.js` (95)
-- `assets/` — 3D Vietnamese-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · 11,000 · v2.0)
+- lazy extension packs (never on initial load): `data-vocab-ext.js` (4,500) · `data-vocab-ext2.js` (1,000) · `data-patterns-ext.js` (2,700) · `data-survival-ext.js` (1,760) · `data-survival-ext2.js` (1,000) · `data-regional-ext.js` (300) · `data-connectors-ext.js` (100) · `data-vibe-ext.js` (50) · `data-rizz-ext.js` (70) · `data-textbook-ext.js` (95)
+- `assets/` — 3D Vietnamese-flag Malpopi (WebP 256/512/mascot), favicons, PWA icons, `og-card.png` (1200×630 · 13,000 · v2.0)
 - `privacy.html` (10 UI languages) · `manifest.json` · `capacitor.config.json` (`com.onvia.malpopvietnamese`) · `CNAME` (`vi.malpop.com`) · `robots.txt` · `sitemap.xml`
-- `qa/verify_v2.py` — self-contained Playwright QA for v2.0 (390×844 + 1280×900, 11,000-item integrity, 10-language translations, lazy loading, live check)
+- `qa/verify_13000.py` — self-contained Playwright QA for the 13,000-item edition (390×844 + 1280×900, 13,000-item integrity, 10-language translations, lazy loading, live check)
+- `qa/verify_v2.py` — previous-edition v2.0 QA archived (kept for reference)
 - `qa/verify_site.py` — v1.0 QA archived (kept for reference)
 
 ## Local run & QA
 
 ```bash
 python3 -m http.server 8790            # http://127.0.0.1:8790/
-python3 qa/verify_v2.py                # v2.0 QA → qa/out/report-v2.txt
-python3 qa/verify_v2.py --live         # live QA → qa/out/report-live-v2.txt
+python3 qa/verify_13000.py             # 13,000 QA → qa/out/report-13000.txt
+python3 qa/verify_13000.py --live      # live QA → qa/out/report-live-13000.txt
 ```
 
 Deploy target: GitHub Pages + custom domain `vi.malpop.com` (CNAME included).
