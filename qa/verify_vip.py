@@ -111,7 +111,12 @@ def run(live=False, token=''):
         for tab, sel in CFG['lists'].items():
             try:
                 pg.locator('.mode-tab[data-tab="%s"]' % tab).first.click(timeout=3000)
-                pg.wait_for_timeout(500)
+                root = sel.split(' .')[0]
+                try:
+                    pg.wait_for_function("(r) => document.querySelectorAll(r + ' .card, ' + r + ' article').length > 0", arg=root, timeout=9000)
+                except Exception:
+                    pass
+                pg.wait_for_timeout(400)
                 out[tab] = pg.evaluate("(s) => document.querySelectorAll(s).length", sel)
             except Exception as e:
                 out[tab] = 'ERR ' + str(e)[:60]
