@@ -197,12 +197,12 @@ def run(live=False, report_name='report-16000.txt'):
             check('Glue Words easy-meaning in 9 languages: 0 empty, script ok', tr['glueEmpty'] == 0 and tr['glueBad'] == 0)
             check('Banned claim words & third-party brands = 0 across all 16,000 items', d['bannedHits'] == 0 and d['brandHits'] == 0, {'banned': d['bannedHits'], 'brands': d['brandHits']})
 
-            # ── preserved assets & features: 194 native MP3 · vi-VN smart voice · Chairman vipPass · no wrong-language copy ──
+            # ── preserved assets & features: 394 native MP3 (194 first-exposure + 200 core 2026-12-30) · vi-VN smart voice · Chairman vipPass · no wrong-language copy ──
             import glob as _glob
             mp3s = sorted(_glob.glob(os.path.join(ROOT, 'audio', 'sample', '*.mp3')))
-            check('Preserved: 194 native sample MP3 files in audio/sample (159 + 35 Glue Words), all non-empty', len(mp3s) == 194 and all(os.path.getsize(f) > 500 for f in mp3s), len(mp3s))
+            check('Preserved: 394 native sample MP3 files in audio/sample (194 legacy + 200 core: Survival 100 · Patterns 100), all non-empty', len(mp3s) == 394 and all(os.path.getsize(f) > 500 for f in mp3s), len(mp3s))
             pres = page.evaluate("() => ({mp3: Object.keys(window.MalPopVI.sampleAudioMap || {}).length, vip: !!document.getElementById('vipPass'), vipLabel: (document.getElementById('vipPass') || {}).textContent ? 'inline' : 'none'})")
-            check('Preserved: SAMPLE_AUDIO_MAP intact (>= 159 keys) and inline Chairman vipPass script present', pres['mp3'] >= 159 and pres['vip'], pres)
+            check('Preserved: SAMPLE_AUDIO_MAP intact (394 keys) and inline Chairman vipPass script present', pres['mp3'] == 394 and pres['vip'], pres)
             src_app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
             src_html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
             check('Preserved: vi-VN smart voice picker (voiceQuality + pickVoice) in app.js', ('function voiceQuality' in src_app) and ('function pickVoice' in src_app) and ('vi-VN' in src_app))
