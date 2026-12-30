@@ -9,7 +9,7 @@ A. repo  : audio/sample still exactly 394 MP3 (0 new repo MP3 · no audio/b2/) �
            B2_AUDIO_MAP 2,570 keys / 2,570 unique ids / 0 overlap with the sample map · exact 2,570-map digest ·
            wave-1 500-key subset + pre-wave-3 1,570-key subset digests unchanged · audio/b2_map.json mirror (survival 1,250 · wave3 1,000 · rizz 70) ·
            legacy keys intact · wave-1 + wave-2 + Rizz keys still B2 · wave-3 keys → vietnamese/audio/b2/<id>.mp3 ·
-           index.html app.js?v=20261230b2pro2570 + styles.css + id="vipPass" + privacy.html
+           index.html app.js?v=20261231polish4 + styles.css + id="vipPass" + privacy.html
 B. http  : all 394 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third
 D. ui    : guest Pro lock kept · Pro → Survival sv-security-06 (wave 3) 1.0x & 0.8x B2 · wave-2 sv-metro-06 still B2 · local card sv-airport-01 still audio/sample ·
@@ -35,7 +35,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20261230b2pro2570'
+VER = 'app.js?v=20261231polish4'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/'
 PRO_KEY = 'malpop_vi_pro_v1'
 PRO_VAL = '{"pro":true,"plan":"qa","checkedAt":1}'
