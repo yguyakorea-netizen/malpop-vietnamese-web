@@ -288,11 +288,12 @@ def ui_checks(app, b2, live, play, tag):
                 pass
         st = pg.evaluate("""() => ({tab: (document.querySelector('.mode-tab.is-active')||{}).textContent || '', vibeHidden: document.getElementById('panel-vibe').hidden,
              rizzHidden: document.getElementById('rizzWrap').hidden, count: (document.getElementById('rizzCount')||{}).textContent || '',
+             title: (document.getElementById('vibeTitleEl')||{}).textContent || '',
              seg: (document.getElementById('vibeSegRizz')||{}).textContent || '', segActive: document.getElementById('vibeSegRizz').classList.contains('is-active'),
              cards: document.querySelectorAll('#rizzList .rz-card').length})""")
         facts['after_click'] = st
         check('%s · tap CTA → Vibe tab · Rizz mode · %s · seg「%s」' % (tag, CFG['cnt'], CFG['cta']),
-              (not st['vibeHidden']) and (not st['rizzHidden']) and st['segActive'] and CFG['cnt'] in st['count'] and CFG['cta'] in st['seg'] and st['cards'] == 12, st)
+              (not st['vibeHidden']) and (not st['rizzHidden']) and st['segActive'] and CFG['cnt'] in st['count'] and CFG['cnt'] in st['title'] and CFG['cta'] in st['seg'] and st['cards'] == 12, st)
 
         # 3) pills
         pills = pg.eval_on_selector_all('#rizzPills .pill', 'els=>els.map(e=>e.textContent.trim())')
