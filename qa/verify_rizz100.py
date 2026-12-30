@@ -35,19 +35,19 @@ LIVE = {'tl': 'https://tl.malpop.com/', 'vi': 'https://vi.malpop.com/', 'es': 'h
 VER = 'app.js?v=20261230rizz100'
 
 CFG = {
-    'tl': dict(total=100, groups={'cute': 34, 'smooth': 33, 'classy': 33}, groupsN=3, b2=3570, b2old=3500, mp3=502, sample=367,
+    'tl': dict(total=100, groups={'cute': 34, 'smooth': 33, 'classy': 33}, groupsN=3, b2=3720, b2old=3500, mp3=502, sample=367,
                pro_key='malpop_tl_pro_v1', pro_val='{"pro":true,"plan":"vip"}', api='MalPopTL', audfn='sampleAudioFor', b2base='https://f004.backblazeb2.com/file/malpop-audio/tagalog/audio/b2/',
                new_first='rz-cute-11', new_last='rz-classy-33', new_group='cute', new_groupN=34, lock_id='rz-cute-11', cta='Rizz · 100', cnt='100 lines',
                styles_sha='fe41fbc82716033204108e3631425e08409a1de6d74423d159fdf3e41979bb47',
                privacy_sha='bd9a3ba4752cefcad71e94d7d84526433c0a4a3efdff692c0589360f29b073e9',
                vip_sha='579485de18ba7a9a89b18b69971e9f1f8b7b5abe655b0d4372a097c8caaa8c79'),
-    'vi': dict(total=100, groups={'cute': 34, 'smooth': 33, 'classy': 33}, groupsN=3, b2=1570, b2old=1500, mp3=394, sample=394,
+    'vi': dict(total=100, groups={'cute': 34, 'smooth': 33, 'classy': 33}, groupsN=3, b2=1720, b2old=1500, mp3=394, sample=394,
                pro_key='malpop_vi_pro_v1', pro_val='{"pro":true,"plan":"qa","checkedAt":1}', api='MalPopVI', audfn='sampleAudioFile', b2base='https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/',
                new_first='rz-cute-11', new_last='rz-classy-33', new_group='cute', new_groupN=34, lock_id='rz-cute-11', cta='Rizz · 100', cnt='100 lines',
                styles_sha='8084cd1da77cc6e9acddd98d145e3aced8a9698b1a063a54790f84f18550c76c',
                privacy_sha='d7d9af81e7542b72f38831eba7537f6794907df197c27d25f7b3be635edcf027',
                vip_sha='41887a670d9c3246f0418f0213998646a096e659952ebb24d44c24720360894a'),
-    'es': dict(total=200, groups={'cute': 50, 'smooth': 10, 'sincere': 10, 'crush': 40, 'flirt': 40, 'confess': 40, 'date': 10}, groupsN=7, b2=1570, b2old=1500, mp3=342, sample=342,
+    'es': dict(total=200, groups={'cute': 50, 'smooth': 10, 'sincere': 10, 'crush': 40, 'flirt': 40, 'confess': 40, 'date': 10}, groupsN=7, b2=1720, b2old=1500, mp3=342, sample=342,
                pro_key='malpop_es_pro_v1', pro_val='1', api='MalPopES', audfn='sampleAudioFile', b2base='https://f004.backblazeb2.com/file/malpop-audio/spanish/audio/b2/',
                new_first='rzx-crush-02', new_last='rzx-date-10', new_group='crush', new_groupN=40, lock_id='rzx-crush-04', cta='Rizz · 200', cnt='200 lines',
                styles_sha='6750f04409543e96706947f87b06da6824056a07c83f1ffbac17e7e6d2060e58',

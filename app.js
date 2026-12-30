@@ -1,6 +1,6 @@
 /* MalPop Vietnamese v2.0 — app logic (16,000-item edition: Vocab 7,000 · Patterns 4,000 · Survival 4,000)
    Pure vanilla JS. No external requests, no CDN (Web Speech API only).
-   Data files: data-pron.js (45 · 6 tones, special vowels, final sounds) · data-vocab.js (500 · 10 categories) · data-vibe.js (50) · data-rizz.js (30) ·
+   Data files: data-pron.js (45 · 6 tones, special vowels, final sounds) · data-vocab.js (500 · 10 categories) · data-vibe.js (50) + lazy data-vibe-ext.js (+50 → 100) · data-rizz.js (100) ·
    data-patterns.js (300 = 3 levels × 100 · 600 examples) · data-survival.js (240, 9 situations + Klook affiliate banner) ·
    data-regional.js (100, Hanoi (North) vs Saigon (South) · Da Nang (Central)) · data-textbook.js (60) · data-connectors-100.js lazy (100) ·
    TTS: 2026-12-30 MP3-first — 394 free-sample clips (194 first-exposure + 200 core 2026-12-30: Survival 51 situations × 2–3 · Patterns 16 levels #01–#04 (60 patterns) · audio/sample/*.mp3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS · Kore) for
@@ -3535,7 +3535,7 @@
     }
   }
 
-  /* ═══════════════ VIBE SLIDER (50) + RIZZ (30) ═══════════════ */
+  /* ═══════════════ VIBE SLIDER (100) + RIZZ (30) ═══════════════ */
   function vbFiltered() {
     var items = vibeData().items;
     if (state.vibeCat === 'all') return items;
@@ -3756,7 +3756,7 @@
        "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
      · Review Notebook: localStorage malpop_vi_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
        Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
-     · Vibe Lab Quiz: 🌡️ active quiz built from the 50 Vibe sets (data-vibe.js).
+     · Vibe Lab Quiz: 🌡️ active quiz built from the 100 Vibe sets (data-vibe.js).
        5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why, 1.0x / 0.8x listen,
        3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
        Pro unlocks unlimited rounds across all 50 situations. */
@@ -4219,7 +4219,7 @@
     host.innerHTML = top;
   }
 
-  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 50 Vibe sets ───────── */
+  /* ───────── 🌡️ Vibe Lab Quiz — active quiz on the 100 Vibe sets ───────── */
   function toneSets() { return vibeData().items; }
   function toneById(id) { return vbById(id); }
   function ensureTone(cb) { if (cb) cb(); }
