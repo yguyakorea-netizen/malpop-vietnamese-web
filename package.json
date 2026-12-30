@@ -2,10 +2,10 @@
   "name": "malpop-vietnamese-web",
   "version": "2.0.0",
   "private": true,
-  "description": "MalPop Vietnamese v2.0 — mobile-first Vietnamese learning web app · 13,000 searchable items · 10 learner UI languages (Capacitor/Android-ready, zero build step).",
+  "description": "MalPop Vietnamese v2.0 — mobile-first Vietnamese learning web app · 16,000 searchable items · 10 learner UI languages (Capacitor/Android-ready, zero build step).",
   "scripts": {
     "serve": "python3 -m http.server 8790",
-    "qa": "python3 qa/verify_13000.py",
+    "qa": "python3 qa/verify_16000.py",
     "cap:add:android": "npx cap add android",
     "cap:sync": "npx cap sync android",
     "cap:open:android": "npx cap open android",

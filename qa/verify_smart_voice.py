@@ -21,7 +21,7 @@ SITE = 'vi'
 LIVE = 'https://vi.malpop.com/'
 TARGET = 'vi-VN'
 ALT = 'vi'
-HERO_TOTAL = '13,000'
+HERO_TOTAL = '16,000'
 TOAST_EN = "🔈 No voice for this language on this device yet — using the default. Add voices in your device's text-to-speech settings."
 LIVE_SHOT = '/workspace/downloads/malpop-smart-voice-vi-live-2026-12-30.png'
 
@@ -232,7 +232,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             check('F2 after voiceschanged → smart voice picked (cache cleared)', bool(log) and log[-1]['voice'] == 'Google ' + TARGET, log[-1] if log else None)
             ctx.close()
 
-            # ── G. normal load (real Chromium TTS) — no errors, 13,000 hero preserved, speak click safe ──
+            # ── G. normal load (real Chromium TTS) — no errors, 16,000 hero preserved, speak click safe ──
             ctx = b.new_context(viewport={'width': 390, 'height': 844})
             pg = ctx.new_page()
             cerr, perr = [], []
@@ -242,7 +242,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             body = pg.evaluate('() => document.body.innerText')
             total_ok = HERO_TOTAL in body
             if not total_ok:
-                # some sites show the 13,000 total inside the global-search sheet instead of the hero
+                # some sites show the 16,000 total inside the global-search sheet instead of the hero
                 pg.evaluate("() => { const b = document.querySelector('#gSearchBtn'); if (b) b.click(); }")
                 pg.wait_for_timeout(700)
                 total_ok = HERO_TOTAL in pg.evaluate('() => document.body.innerText')
