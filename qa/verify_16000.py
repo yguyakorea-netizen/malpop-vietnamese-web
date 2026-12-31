@@ -35,6 +35,20 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def _click_tab(page, name):
+    """Hermes cleanup v1.0 (2026-12-31): 4 extra tabs (vibe · regional · connectors · quiz) sit behind the MORE button (#hxMoreBtn)."""
+    tab = page.locator('.mode-tab[data-tab="%s"]' % name)
+    try:
+        if not tab.is_visible():
+            mb = page.locator('#hxMoreBtn')
+            if mb.count() and mb.get_attribute('aria-expanded') != 'true':
+                mb.click()
+                page.wait_for_timeout(350)
+    except Exception:
+        pass
+    tab.click()
+
+
 def start_server():
     handler = functools.partial(QuietHandler, directory=ROOT)
 
@@ -226,7 +240,7 @@ def run(live=False, report_name='report-16000.txt'):
             page.wait_for_timeout(500)
             voc_count = page.inner_text('#vocCount')
             check('Vocab tab renders (count 7,000 words)', '7,000' in voc_count, voc_count)
-            page.locator('.mode-tab[data-tab="vibe"]').click(); page.wait_for_timeout(400)
+            _click_tab(page, 'vibe'); page.wait_for_timeout(400)
             vib_txt = page.inner_text('#panel-vibe')[:400]
             page.locator('.mode-tab[data-tab="patterns"]').click(); page.wait_for_timeout(500)
             pat_count = page.inner_text('#patCount')
@@ -234,14 +248,14 @@ def run(live=False, report_name='report-16000.txt'):
             page.locator('.mode-tab[data-tab="survival"]').click(); page.wait_for_timeout(500)
             surv_count = page.inner_text('#survCount')
             check('Survival tab renders (count 4,000 phrases)', '4,000' in surv_count, surv_count)
-            page.locator('.mode-tab[data-tab="regional"]').click(); page.wait_for_timeout(500)
+            _click_tab(page, 'regional'); page.wait_for_timeout(500)
             page.locator('.mode-tab[data-tab="textbook"]').click(); page.wait_for_timeout(500)
             tb_count = page.inner_text('#textbookCount')
             check('Textbook tab renders (count 155 cards)', '155' in tb_count, tb_count)
-            page.locator('.mode-tab[data-tab="connectors"]').click(); page.wait_for_timeout(800)
+            _click_tab(page, 'connectors'); page.wait_for_timeout(800)
             gw_count = page.inner_text('#connCount')
             check('Glue Words tab renders (200 words)', '200' in gw_count, gw_count)
-            page.locator('.mode-tab[data-tab="quiz"]').click(); page.wait_for_timeout(400)
+            _click_tab(page, 'quiz'); page.wait_for_timeout(400)
             page.locator('.mode-tab[data-tab="pron"]').click(); page.wait_for_timeout(300)
 
             # ── hero + search again ──
