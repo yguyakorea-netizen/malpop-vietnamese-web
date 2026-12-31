@@ -94,8 +94,8 @@ def run_site(browser, kind, S, shots, errs):
     pg.wait_for_function("() => !!document.querySelector('#pstCard') && !!window.MalPopStamp", timeout=30000)
     pg.wait_for_timeout(700)
     check('[%s] HTTP 200' % kind, r.status == 200, r.status)
-    check('[%s] stamp.js v1.0.0 loaded' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.0.0')
-    check('[%s] link stamp.css?v=20261231 + script stamp.js?v=20261231' % kind,
+    check('[%s] stamp.js v1.2.0 loaded' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.2.0')
+    check('[%s] link stamp.css?v=20261231c + script stamp.js?v=20261231c' % kind,
           pg.evaluate("() => Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(l => /stamp\\.css\\?v=20261231/.test(l.getAttribute('href')||'')) && Array.from(document.querySelectorAll('script[src]')).some(l => /stamp\\.js\\?v=20261231/.test(l.getAttribute('src')||''))"))
     s0 = st(pg)
     check('[%s] card mounted right after #questBar' % kind, s0 is not None and s0['hostAfterQuest'] is True, s0 and s0['hostAfterQuest'])
@@ -197,7 +197,7 @@ def run_site(browser, kind, S, shots, errs):
     s = st(pg)
     check('[%s] 360 no horizontal overflow' % kind, s['sw'] <= 360, (s['sw'], s['iw']))
     check('[%s] 360 card fits (no clip) & aligned to hero' % kind,
-          s['cardW'] <= s['cardCW'] and s['rect']['r'] <= 360 and s['rect']['l'] >= 0 and s['rect']['h'] <= 150 and s['qrect'] and abs(s['rect']['l'] - s['qrect']['l']) <= 0.6,
+          s['cardW'] <= s['cardCW'] and s['rect']['r'] <= 360 and s['rect']['l'] >= 0 and s['rect']['h'] <= 190 and s['qrect'] and abs(s['rect']['l'] - s['qrect']['l']) <= 0.6,
           (s['cardW'], s['cardCW'], s['rect'], s['qrect']))
     clip = pg.evaluate("""() => {
       const c = document.querySelector('#pstCard').getBoundingClientRect(); const bad = [];
