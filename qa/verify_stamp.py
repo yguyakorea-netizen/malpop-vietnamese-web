@@ -95,8 +95,8 @@ def run_site(browser, kind, S, shots, errs):
     pg.wait_for_timeout(700)
     check('[%s] HTTP 200' % kind, r.status == 200, r.status)
     check('[%s] stamp.js v1.2.0 loaded' % kind, pg.evaluate("() => window.MalPopStamp.version") == '1.2.0')
-    check('[%s] link stamp.css?v=20261231c + script stamp.js?v=20261231c' % kind,
-          pg.evaluate("() => Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(l => /stamp\\.css\\?v=20261231/.test(l.getAttribute('href')||'')) && Array.from(document.querySelectorAll('script[src]')).some(l => /stamp\\.js\\?v=20261231/.test(l.getAttribute('src')||''))"))
+    check('[%s] link stamp.css?v=20261231c + script stamp.js?v=20270101onvia1' % kind,
+          pg.evaluate("() => Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(l => /stamp\\.css\\?v=20261231/.test(l.getAttribute('href')||'')) && Array.from(document.querySelectorAll('script[src]')).some(l => /stamp\\.js\\?v=20270101onvia/.test(l.getAttribute('src')||''))"))
     s0 = st(pg)
     check('[%s] card mounted right after #questBar' % kind, s0 is not None and s0['hostAfterQuest'] is True, s0 and s0['hostAfterQuest'])
     check('[%s] initial: 0 · pending · localStorage empty' % kind,
@@ -172,8 +172,8 @@ def run_site(browser, kind, S, shots, errs):
           {k: intact[k] for k in ('brand', 'pro', 'quest', 'tabs', 'langBtns')})
     check('[%s] tab-polish.js intact (%d/%d counted tabs polished)' % (kind, intact['polished'], intact['tabsCounted']),
           intact['polished'] == intact['tabsCounted'] and intact['polished'] >= 5, (intact['polished'], intact['tabsCounted']))
-    check('[%s] privacy link + ONVIA TRADING footer intact' % kind,
-          intact['privacy'] and 'ONVIA TRADING' in intact['footer'], intact['footer'][-80:].strip())
+    check('[%s] privacy link + ONVIA Co., Ltd. footer intact' % kind,
+          intact['privacy'] and 'ONVIA Co., Ltd.' in intact['footer'], intact['footer'][-80:].strip())
     check('[%s] html[lang] default = %s' % (kind, S['lang']), intact['htmlLang'] == S['lang'], intact['htmlLang'])
 
     # weekly drop hook
