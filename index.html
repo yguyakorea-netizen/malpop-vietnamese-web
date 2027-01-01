@@ -36,9 +36,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json?v=16000">
-<link rel="stylesheet" href="styles.css?v=20261231ux2">
+<link rel="stylesheet" href="styles.css?v=20270102why">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
-<link rel="stylesheet" href="hermes.css?v=20261231hermes1">
+<link rel="stylesheet" href="hermes.css?v=20270102why">
   <meta name="naver-site-verification" content="cad4990cc852082d2ae10646dac4598e7e8fb946" />
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
@@ -208,8 +208,26 @@
       <div class="mascot"><img class="notranslate" src="assets/malpop-3d-handflag-vietnamese-mascot.webp?v=20270101bg" alt="Malpopi, the MalPop Vietnamese 3D mascot holding a miniature Vietnamese flag" width="76" height="76" decoding="async"></div>
       <div class="hero-txt">
         <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
-        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Vietnamese,<br>one pop at a time.</h1>
-        <p class="hero-sub" id="heroSub" data-i18n="heroSub">45 sounds · 7,000 vocab · 100 vibe · 100 rizz · 4,000 patterns · 4,000 survival · 400 North vs South vs Central · 155 textbook vs real · 200 glue words · 16,000 in all</p>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Order coffee, catch<br>the tone, and speak<br>real Vietnamese.</h1>
+      </div>
+    </div>
+    <!-- ✨ WHY → nghe: 3-second scene chips + slim sample card (existing native MP3 only · no new audio) -->
+    <div class="why-try" id="whyTry">
+      <div class="why-chips" role="tablist" aria-label="Pick a scene" data-i18n-aria="whySceneAria">
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="travel" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">✈️</span><span data-i18n="whyChipTravel">Travel</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="love" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💕</span><span data-i18n="whyChipLove">Love &amp; Daily</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="work" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💼</span><span data-i18n="whyChipWork">Work &amp; Opportunity</span></button>
+      </div>
+      <div class="why-card" id="whyCard" role="tabpanel" aria-live="polite" hidden>
+        <div class="why-card-txt">
+          <p class="why-say notranslate" id="whySay" lang="vi" translate="no"></p>
+          <p class="why-meaning" id="whyMeaning"></p>
+        </div>
+        <div class="why-actions">
+          <button class="why-play" type="button" id="whyPlay1x" data-rate="1" aria-label="Play at 1.0x"><span class="why-play-ico" aria-hidden="true">🔊</span><span>1.0x</span></button>
+          <button class="why-play" type="button" id="whyPlaySlow" data-rate="0.8" aria-label="Play slowly at 0.8x"><span class="why-play-ico" aria-hidden="true">🐢</span><span>0.8x</span></button>
+        </div>
+        <audio id="whyAudio" preload="none"></audio>
       </div>
     </div>
     <div class="phon-row">
@@ -222,6 +240,7 @@
         <span class="slider"></span>
       </label>
     </div>
+    <p class="hero-trust" id="heroTrust" data-i18n="heroTrust">16,964 items · native AI MP3 · by ONVIA</p>
   </section>
 
   <!-- 💘 Rizz quick-open CTA — one tap → Vibe tab · Rizz mode -->
@@ -582,7 +601,7 @@
 <script src="data-vibe.js?v=200"></script>
 <script src="data-rizz.js?v=rizz100"></script>
 <script src="data-regional.js?v=200"></script>
-<script src="app.js?v=20270101onvia1"></script>
+<script src="app.js?v=20270102whyhero"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
 <script src="scroll-tabs.js?v=20261231a" defer></script>
 <!-- ✨ MalPop Passport Stamp (Daily Passport Stamp) — listen to one line a day → a quiet orange stamp (localStorage · 0 cost) -->
