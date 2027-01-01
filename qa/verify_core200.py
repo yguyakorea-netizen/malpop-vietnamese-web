@@ -18,7 +18,7 @@ import argparse, functools, http.server, json, os, re, socketserver, sys, thread
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIVE = 'https://vi.malpop.com/'
-VER = 'app.js?v=20270101b2pro14570'
+VER = 'app.js?v=20270101b2pro15570'
 
 results = []
 
