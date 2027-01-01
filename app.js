@@ -17752,6 +17752,27 @@
     $$('[data-i18n-title]').forEach(function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
     $$('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
   }
+  /* 🈯 Native phonetic engine v1.1 (malpop-phonetic.min.js) — local-script pronunciation line:
+     ko UI → natural Hangul · ja UI → natural カタカナ · every other UI → the existing hint, unchanged. */
+  var SITE_LANG = 'vi';
+  function nativePhon(text, hint) {
+    var h = (hint == null) ? '' : String(hint);
+    try {
+      if (window.MalPopPhonetic && window.MalPopPhonetic.toNative) {
+        var out = window.MalPopPhonetic.toNative(SITE_LANG, String(text == null ? '' : text), state.lang, h);
+        if (out) return String(out);
+      }
+    } catch (e) {}
+    return h;
+  }
+  function phonLangAttr() {
+    return state.lang === 'ko' ? ' lang="ko"' : (state.lang === 'ja' ? ' lang="ja"' : '');
+  }
+  function phonRow(text, hint, cls) {
+    var p = nativePhon(text, hint);
+    if (!p) return '';
+    return '<div class="' + (cls || 'phonetic') + ' notranslate"' + phonLangAttr() + ' translate="no">' + esc(p) + '</div>';
+  }
   function setLang(l) {
     if (LANGS.indexOf(l) === -1) l = 'en';
     state.lang = l;
@@ -17834,7 +17855,7 @@
         var g = pronGroup(it.g);
         return '<button class="py-tile pr-tile' + (on ? ' is-sel' : '') + '" type="button" data-pr="' + esc(it.id) + '" aria-pressed="' + on + '">' +
           '<span class="pt-char pr-tile-head notranslate" lang="vi" translate="no">' + esc(it.head.split(' · ')[0]) + '</span>' +
-          '<span class="pt-rom notranslate" translate="no">' + esc(g ? g.icon : '') + ' ' + esc(it.say.split(' · ')[0]) + '</span></button>';
+          '<span class="pt-rom notranslate" translate="no">' + esc(g ? g.icon : '') + ' ' + esc(nativePhon(it.head.split(' · ')[0], it.say.split(' · ')[0])) + '</span></button>';
       }).join('');
     }
     var count = $('#prCount');
@@ -17854,7 +17875,7 @@
           '<span class="kd-script">' + esc(g ? pickL(g, 'name') : '') + '</span>' +
           '<div class="kd-rom notranslate" lang="vi" translate="no">' + esc(it.head) + '</div>' +
           '<div class="kd-pr-ipa notranslate" translate="no"><span class="kd-word-lbl">' + esc(t('pronIpa')) + '</span> ' + esc(it.ipa) + '</div>' +
-          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('pronSay')) + '</span> <b class="notranslate" translate="no">' + esc(it.say) + '</b></div>' +
+          '<div class="kd-word"><span class="kd-word-lbl">' + esc(t('pronSay')) + '</span> <b class="notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.head, it.say)) + '</b></div>' +
           '<div class="kd-acts">' +
             '<button class="act act-primary" type="button" data-speak="' + esc(it.head.split(' · ')[0]) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
             '<button class="act act-soft" type="button" data-speak="' + esc(it.head.split(' · ')[0]) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -17866,7 +17887,7 @@
       '<div class="pr-ex-wrap"><div class="voc-ex-lbl">' + esc(t('pronEx')) + '</div>' +
         ex.map(function (s) {
           return '<div class="pr-ex-row">' +
-            '<span class="pr-ex-t notranslate" lang="vi" translate="no">' + esc(s) + '</span>' +
+            '<span class="pr-ex-t notranslate" lang="vi" translate="no">' + esc(s) + '</span>' + phonRow(s, '', 'phonetic pr-ex-phon') +
             '<button class="act act-primary pr-ex-act" type="button" data-speak="' + esc(s) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button>' +
             '<button class="act act-soft pr-ex-act" type="button" data-speak="' + esc(s) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1" aria-label="' + esc(t('slow')) + '">🐢</button>' +
           '</div>';
@@ -17959,7 +17980,7 @@
       '</div>' +
       '<div class="jp-row">' +
         '<div class="jp-main">' +
-          '<div class="jp-big notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' +
+          '<div class="jp-big notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' + phonRow(it.en, '') +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -18063,12 +18084,12 @@
       '<div class="cmp-body"' + (open ? '' : ' hidden') + '>' +
         '<div class="cmp-row cmpr-a">' +
           '<span class="cmp-region">' + esc(la) + '</span>' +
-          '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="vi" translate="no">' + esc(it.us) + '</span></span>' +
+          '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="vi" translate="no">' + esc(it.us) + '</span>' + phonRow(it.us, '') + '</span>' +
           '<button class="cmp-listen" type="button" data-speak="' + esc(it.us) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
         '</div>' +
         '<div class="cmp-row cmpr-dial">' +
           '<span class="cmp-region">' + esc(lb) + '</span>' +
-          '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="vi" translate="no">' + esc(it.other) + '</span></span>' +
+          '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="vi" translate="no">' + esc(it.other) + '</span>' + phonRow(it.other, '') + '</span>' +
           '<button class="cmp-listen" type="button" data-speak="' + esc(it.other) + '" data-lang="' + esc(lang) + '" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
         '</div>' +
         '<div class="cmp-meaning"><span class="cmp-mean-lbl">' + esc(t('dialMeaning')) + '</span> <span class="notranslate" lang="vi" translate="no">' + esc(it.note) + '</span></div>' +
@@ -18111,12 +18132,12 @@
       '</div>' +
       '<div class="tb-row tb-textbook">' +
         '<span class="tb-tag">📖 ' + esc(t('textbookTextbook')) + '</span>' +
-        '<div class="tb-phrase"><div class="tb-jp notranslate" lang="vi" translate="no">' + esc(it.textbook) + '</div></div>' +
+        '<div class="tb-phrase"><div class="tb-jp notranslate" lang="vi" translate="no">' + esc(it.textbook) + '</div>' + phonRow(it.textbook, '') + '</div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.textbook) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen textbook line">🔊</button>' +
       '</div>' +
       '<div class="tb-row tb-real">' +
         '<span class="tb-tag">🧑 ' + esc(t('textbookReal')) + '</span>' +
-        '<div class="tb-phrase"><div class="tb-jp notranslate" lang="vi" translate="no">' + esc(it.real) + '</div></div>' +
+        '<div class="tb-phrase"><div class="tb-jp notranslate" lang="vi" translate="no">' + esc(it.real) + '</div>' + phonRow(it.real, '') + '</div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.real) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen real line">🔊</button>' +
       '</div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.note) + '</p></div>' +
@@ -18185,7 +18206,7 @@
   }
   function patExHtml(ex, idx, pid) {
     return '<div class="pat-ex">' +
-      '<div class="pat-ex-h notranslate" lang="vi" translate="no">' + esc(ex.h) + '</div>' +
+      '<div class="pat-ex-h notranslate" lang="vi" translate="no">' + esc(ex.h) + '</div>' + phonRow(ex.h, '') +
       '<div class="pat-ex-t"><span class="notranslate" lang="vi" translate="no">' + esc(ex.n) + '</span></div>' +
       '<div class="pat-ex-acts">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(ex.h) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -18287,7 +18308,7 @@
         '<span class="chip bz-num">#' + esc(it.id.split('-').pop()) + '</span>' +
         packBadge(it) +
       '</div>' +
-      '<div class="bz-en notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' +
+      '<div class="bz-en notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' + phonRow(it.en, '') +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('bizTipTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.tip) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -18348,7 +18369,7 @@
         packBadge(it) +
       '</div>' +
       '<div class="hm-said-row">' +
-        '<div class="hm-said notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' +
+        '<div class="hm-said notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' + phonRow(it.en, '') +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button>' +
       '</div>' +
       '<div class="hm-rows">' +
@@ -18415,7 +18436,7 @@
         packBadge(it) +
       '</div>' +
       '<div class="lt-row lt-wrong"><span class="lt-lbl">❌ ' + esc(t('litWrong')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.wrong) + '</p></div>' +
-      '<div class="lt-row lt-right"><span class="lt-lbl">✅ ' + esc(t('litRight')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.right) + '</p>' +
+      '<div class="lt-row lt-right"><span class="lt-lbl">✅ ' + esc(t('litRight')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.right) + '</p>' + phonRow(it.right, '') +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.right) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button></div>' +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('litWhy')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.why) + '</p></div>' +
       '<div class="actions">' +
@@ -18489,11 +18510,11 @@
         packBadge(it) +
       '</div>' +
       '<div class="gw-word-row">' +
-        '<div class="gw-word notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' +
+        '<div class="gw-word notranslate" lang="vi" translate="no">' + esc(it.en) + '</div>' + phonRow(it.en, '') +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button>' +
       '</div>' +
       '<div class="gw-easy"><span class="gw-lbl">' + esc(t('connEasy')) + '</span><p' + (isKo ? '' : ' class="notranslate" lang="vi" translate="no"') + '>' + esc(connEasyText(it)) + '</p></div>' +
-      '<div class="gw-ex"><span class="gw-lbl">' + esc(t('connExample')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.ex) + '</p></div>' +
+      '<div class="gw-ex"><span class="gw-lbl">' + esc(t('connExample')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.ex) + '</p>' + phonRow(it.ex, '') + '</div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(it.ex) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.ex) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -18596,7 +18617,7 @@
       '<div class="jp-row">' +
         '<div class="jp-main">' +
           '<div class="jp-big notranslate" lang="vi" translate="no">' + esc(it.w) + ' <span class="voc-pos">' + esc(it.pos) + '</span></div>' +
-          '<div class="phonetic notranslate" translate="no">' + esc(it.say) + '</div>' +
+          phonRow(it.w, it.say) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.w) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -18604,7 +18625,7 @@
       '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.tip) + '</p></div>' +
       '<div class="voc-ex">' +
         '<div class="voc-ex-lbl">' + esc(t('vocExLabel')) + '</div>' +
-        '<div class="pat-ex-h notranslate" lang="vi" translate="no">' + esc(it.ex) + '</div>' +
+        '<div class="pat-ex-h notranslate" lang="vi" translate="no">' + esc(it.ex) + '</div>' + phonRow(it.ex, '') +
         '<div class="actions">' +
           '<button class="act act-primary" type="button" data-speak="' + esc(it.ex) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
           '<button class="act act-soft" type="button" data-speak="' + esc(it.ex) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -18708,7 +18729,7 @@
   function vbStage(it, lv) {
     var L = it.levels[lv] || it.levels[1];
     return '<div class="vb-lv-tag">' + esc(t(vbLvKey(lv))) + '</div>' +
-      '<div class="vb-jp notranslate" lang="vi" translate="no">' + esc(L.t) + '</div>' +
+      '<div class="vb-jp notranslate" lang="vi" translate="no">' + esc(L.t) + '</div>' + phonRow(L.t, '') +
       '<div class="tip-box"><span class="tip-tag">' + esc(t('vibeTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(L.note) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(L.t) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
@@ -18834,7 +18855,7 @@
       '</div>' +
       '<div class="jp-row">' +
         '<div class="jp-main">' +
-          '<div class="jp-big rz-jp notranslate" lang="vi" translate="no">' + esc(it.line) + '</div>' +
+          '<div class="jp-big rz-jp notranslate" lang="vi" translate="no">' + esc(it.line) + '</div>' + phonRow(it.line, '') +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.line) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="Listen">🔊</button>' +
       '</div>' +
@@ -19320,7 +19341,7 @@
       top += '<p class="srs-hint">' + esc(t('srsFront')) + '</p>' +
         '<button class="btn-primary big" type="button" data-srs-show="1">' + esc(t('srsShow')) + '</button>';
     } else {
-      top += (d.rom ? '<p class="srs-rom phonetic notranslate" translate="no">' + esc(d.rom) + '</p>' : '') +
+      top += phonRow(d.ko, d.rom, 'srs-rom phonetic');
         '<p class="srs-mean notranslate" translate="no">' + esc(d.meaning || '') + '</p>';
       if (ss.rated === null) {
         top += '<div class="srs-rate">' +
@@ -20022,7 +20043,7 @@
           return '<div class="gs-item" data-id="' + esc(h.id) + '" data-gs-key="' + esc(h.key) + '">' +
             '<div class="gs-main">' +
               '<div class="gs-zh notranslate" lang="vi" translate="no">' + esc(h.main) + '</div>' +
-              (h.pinyin ? '<div class="gs-py notranslate" translate="no">' + esc(h.pinyin) + '</div>' : '') +
+              phonRow(h.main, h.pinyin, 'gs-py') +
               '<div class="gs-mean notranslate" translate="no">' + esc(h.meaning) + '</div>' +
             '</div>' +
             '<div class="gs-acts">' +

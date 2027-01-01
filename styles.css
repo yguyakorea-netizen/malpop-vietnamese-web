@@ -1048,3 +1048,11 @@ html { color-scheme: light only; }
 .wp-back::after { content: ""; position: absolute; inset: -8px -6px; }
 .switch::after { content: ""; position: absolute; inset: -7px 0; }
 .pst-card .pst-share { min-height: 40px; }
+
+/* 🈯 Native phonetic v1.1 — pronunciation rows on locked PRO cards stay blurred like the line itself */
+.pat-card.is-locked .phonetic, .bz-card.is-locked .phonetic, .hm-card.is-locked .phonetic, .lt-card.is-locked .phonetic,
+.gw-card.is-locked .phonetic, .dr-card.is-locked .phonetic, .cmp-card.is-locked .cmp-row .phonetic,
+.tb-card.is-locked .tb-row .phonetic, .pr-card.is-locked .phonetic { filter: blur(4.5px); opacity: .62; user-select: none; pointer-events: none; }
+.cmp-row .phonetic { margin-top: 1px; font-size: 12px; font-weight: 800; }
+.tb-card .phonetic { font-size: 12.5px; }
+.pr-ex-phon { margin-top: 1px; font-size: 12.5px; }
