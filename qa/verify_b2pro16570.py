@@ -42,7 +42,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270102biz200bb'
+VER = 'app.js?v=20270102biz200b'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/'
 PRO_KEY = 'malpop_vi_pro_v1'
 PRO_VAL = '{"pro":true,"plan":"qa","checkedAt":1}'
