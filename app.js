@@ -17715,6 +17715,7 @@
     }
   }
   function sampleAudioPlay(text, rate, onEnd, onFail, keepLoop) {
+    if (window.MalPopCommute && window.MalPopCommute.onOtherAudio) { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     whyStop();
     var file = sampleAudioFile(text);
     if (!file) return false;
@@ -17756,6 +17757,7 @@
   }
   /* ── smart-voice Web Speech path (kept intact: exact-locale › quality ranking) — used for unmapped text and as MP3 fallback ── */
   function speakTTS(text, rate, lang) {
+    if (window.MalPopCommute && window.MalPopCommute.onOtherAudio) { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     whyStop();
     rate = rate || 1;
     lang = lang || 'vi-VN';
@@ -17895,6 +17897,7 @@
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
   function speakRaw(text, rate, lang, onEnd) {
+    if (window.MalPopCommute && window.MalPopCommute.onOtherAudio) { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     whyStop();
     var u = new window.SpeechSynthesisUtterance(String(text));
     u.lang = lang || 'vi-VN'; u.rate = rate; u.pitch = 1;
@@ -21183,6 +21186,7 @@
     if (autoplay) whyPlay(1.0);
   }
   function whyPlay(rate) {
+    if (window.MalPopCommute && window.MalPopCommute.onOtherAudio) { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     var sc = whySceneId ? WHY_SCENES[whySceneId] : null;
     var a = whyAudioEl();
     if (!sc || !a) return;
@@ -21392,6 +21396,7 @@
     if (tabooReady) tabooPaint();
   }
   function tabooPlay(id, rate) {
+    if (window.MalPopCommute && window.MalPopCommute.onOtherAudio) { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     var it = tabooItem(id), a = tabooAudioEl();
     if (!it || !a) return;
     rate = rate < 1 ? 0.8 : 1.0;
@@ -21570,6 +21575,17 @@
     questState: function () { return questState; },
     ewGenerate: ewGenerate,
     ewDraw: ewDraw,
-    ewCanvas: function () { return ewCanvasEl; }
+    ewCanvas: function () { return ewCanvasEl; },
+    /* 🚇 Commute 10 (commute.js) hooks — local toast / phonetic / clip / stop all other media */
+    _toast: showToast,
+    _phon: nativePhon,
+    _clip: sampleAudioFile,
+    _stopMedia: function () {
+      try { stopSampleAudio(); } catch (e) {}
+      try { stopLoop(true); } catch (e) {}
+      try { whyStop(); } catch (e) {}
+      try { stopTabooAudio(); } catch (e) {}
+      try { stopHandsfree(true); } catch (e) {}
+    }
   };
 })();
