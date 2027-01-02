@@ -10,7 +10,7 @@ A. repo  : audio/sample still exactly 394 MP3 (0 new repo MP3 · no audio/b2/) �
            wave-1 500-key subset + pre-wave-3 1,570-key + pre-wave-4 2,570-key + pre-wave-5 3,570-key + pre-wave-6 4,570-key + pre-wave-7 5,570-key + pre-wave-8 6,570-key + pre-wave-9 7,570-key + pre-wave-10 8,570-key + pre-wave-11 9,570-key + pre-wave-12 10,570-key + pre-wave-13 11,570-key + pre-wave-14 12,570-key + pre-wave-15 13,570-key + pre-wave-16 14,570-key + pre-wave-17 15,570-key subset digests unchanged ·
            audio/b2_map.json mirror (survival 3,734 · wave2..wave16 · wave17 1,000 = vocab 1,000 · rizz 94 · vibe 240 · textbook 282 · glue 359 · vocab 4,197) ·
            legacy keys intact · wave-1 … wave-17 + shared + Rizz + Vibe keys → vietnamese/audio/b2/<id>.mp3 ·
-           index.html app.js?v=20270102biz200 + styles.css + id="vipPass" + privacy.html + hermes.css/hermes.js kept
+           index.html app.js?v=20270102biz200b + styles.css + id="vipPass" + privacy.html + hermes.css/hermes.js kept
 B. http  : all 394 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third (incl. Vibe « anh/chị », Glue « ↔ » / « · » / « … », Vocab « năm (số 5) », wave-16 Vocab words, wave-17 Vocab words)
 D. ui    : guest Pro lock kept on a wave-13 clip (textbook tb-13) + a wave-17 clip (vocab voc-animals-102) · Pro → Textbook tab tb-13 tb / real / 0.8x ·
@@ -42,7 +42,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270102biz200'
+VER = 'app.js?v=20270102biz200bb'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/'
 PRO_KEY = 'malpop_vi_pro_v1'
 PRO_VAL = '{"pro":true,"plan":"qa","checkedAt":1}'

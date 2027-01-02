@@ -9,7 +9,7 @@ LIVE  : python3 qa/verify_biz200.py --live          (https://vi.malpop.com/ · r
 Checks
   A. repo: data-business-200.js (200 · 5 × 40 · 20 SAMPLE / 180 PRO · bz-001…bz-200 · duplicates 0)
            · app.js B2_AUDIO_MAP == audio/b2_map.json (16770 keys · 200 new) · 10-language I18N × 40 · TAB_IDS business
-           · index.html app.js?v=20270102biz200 · 💼 Business (200) tab + #panel-business · 16,200 meta
+           · index.html app.js?v=20270102biz200b · 💼 Business (200) tab + #panel-business · 16,200 meta
   B. guest 1280×900: Business panel 200 lines · pills 6 (All 200 · 5 × 40) · hint 20 / 180 · 200 cards (20 open / 180 locked)
            · Global Search 16,200 (bz-001 · bz-200 hits) · overflow 0 · console 0 · tofu 0
   C. Pro 1280×900: 200 unlocked · bz-001 (email) 1.0x + 0.8x · bz-041 · bz-200 (titles) → real <audio> from
@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE) if os.path.basename(HERE) == 'qa' else HERE
 WD = '/workspace/work-vi-biz200'
 LIVE = 'https://vi.malpop.com/'
-VER = 'app.js?v=20270102biz200'
+VER = 'app.js?v=20270102biz200bb'
 PRO_KEY = 'malpop_vi_pro_v1'
 PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/'
