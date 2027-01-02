@@ -1010,9 +1010,13 @@ html { color-scheme: light only; }
     position: fixed; top: 0; left: 50%; transform: translateX(-50%);
     width: 100%; max-width: 430px; z-index: 30;
     background: var(--bg);
-    padding: calc(6px + env(safe-area-inset-top, 0px)) 0 6px 16px;
+    padding: calc(4px + env(safe-area-inset-top, 0px)) 0 4px 16px;
     box-shadow: 0 1px 0 var(--line), 0 12px 20px -18px rgba(21, 36, 63, .5);
+    transition: transform .24s ease, opacity .18s ease;
+    will-change: transform;
   }
+  /* 2027-01-02 scroll UX wave 2 — reading down slides the strip away (0px covered) · up 4px+ brings it straight back */
+  .tabs-wrap.is-compact.is-away { transform: translate(-50%, -100%); opacity: 0; pointer-events: none; animation: none; }
   .tabs-wrap.is-compact .mode-tabs {
     display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
     background: transparent; border-radius: 0; box-shadow: none;
@@ -1025,7 +1029,7 @@ html { color-scheme: light only; }
   .tabs-wrap.is-compact .mode-tabs::-webkit-scrollbar { display: none; }
   .tabs-wrap.is-compact .mode-tab {
     flex: 0 0 auto; scroll-snap-align: center;
-    min-height: 40px; padding: 4px 13px;
+    min-height: 36px; padding: 3px 12px;
     flex-direction: row; flex-wrap: nowrap;
     background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
     font-size: 12px; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap;
@@ -1040,7 +1044,7 @@ html { color-scheme: light only; }
   .tabs-wrap.is-compact .mode-tab.is-active .tab-n { color: var(--bg); opacity: .82; }
   .tabs-wrap.is-compact { animation: tabsBarIn .18s ease-out; }
   @keyframes tabsBarIn { from { transform: translate(-50%, -100%); opacity: .5; } to { transform: translate(-50%, 0); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .tabs-wrap.is-compact { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tabs-wrap.is-compact { animation: none; transition: none; } }
 }
 
 /* Small touch targets — invisible hit-area extension (visuals unchanged) */
@@ -1062,3 +1066,25 @@ html { color-scheme: light only; }
 .tone-legend:lang(ja) { word-break: normal; }
 body.phon-off .tone-legend { display: none; }
 @media (min-width: 900px) { .tone-legend { font-size: 11.5px; } }
+
+/* ═════════════ 2027-01-02 mobile scroll UX wave 2 — same as kr.malpop.com commit b684f39 ═════════════
+   · compact tab strip is slimmer (44px) and slides away on scroll-down (0px while reading) / returns on scroll-up (scroll-tabs.js)
+   · small round ↑ "back to top" button — bottom-right · shown only when scrollY > 400 · smooth scroll · mobile only · sits above the hands-free bar
+   · chip rails (.pills · .lang-switch) drop the right-edge fade once they reach the end (.rail-end · scroll-tabs.js) */
+.to-top {
+  position: fixed; right: max(16px, calc((100vw - 430px) / 2 + 16px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 40; width: 42px; height: 42px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); color: var(--ink-2); border: 1px solid var(--line);
+  box-shadow: 0 10px 22px -14px rgba(21, 36, 63, .45);
+  font-size: 17px; font-weight: 800; line-height: 1;
+  opacity: 0; transform: translateY(8px) scale(.94); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, bottom .18s ease;
+}
+.to-top.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.to-top.show:active { transform: translateY(0) scale(.94); }
+.to-top.is-hf { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { .to-top { display: none; } }
+@media (max-width: 899px) {
+  .pills.rail-end, .lang-switch.rail-end { -webkit-mask-image: none; mask-image: none; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
