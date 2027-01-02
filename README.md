@@ -91,3 +91,9 @@ python3 qa/verify_rizz100.py --live --play --b2   # LIVE QA (app.js?v=20261230ri
 ```
 
 Deploy target: GitHub Pages + custom domain `vi.malpop.com` (CNAME included).
+
+## 🎙️ P0 패턴 예문 Wave 1 (2027-01-02 · 누락 패턴 예문 전량 보수)
+
+- 누락 215행 → 고유 **215클립** `vietnamese/audio/b2/<pt-id>-ex1|ex2.mp3` (vi-VN-HoaiMyNeural · edge-tts · 24 kHz mono 48 kbps · loudnorm −16 LUFS)
+- B2 `vietnamese/audio/b2/` 16,770 → **16,985** text-keyed clips · `app.js` B2_AUDIO_MAP + `audio/b2_map.json` 동일 · `app.js?v=20270102p0pat1`
+- ASR(faster-whisper small): raw ≥0.80 214/215 · prompt 재전사 회복 1 · ASR 한계 0
