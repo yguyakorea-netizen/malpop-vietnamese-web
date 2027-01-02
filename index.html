@@ -2,6 +2,46 @@
 <html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<!-- ✦ Anti-FOUC (first thing in <head>): the static HTML is English, so hide <body> for a moment when the visitor's language is not English, until app.js has applied the translated text (0.12s fade). A 450ms fail-safe guarantees the page never stays blank if app.js fails. -->
+<script>
+(function () {
+  try {
+    var K = ['en', 'ko', 'ja', 'zh', 'es', 'th', 'fr', 'de', 'id', 'pt'];
+    var A = { jp: 'ja', jpn: 'ja', kr: 'ko', kor: 'ko', cn: 'zh', zho: 'zh', chi: 'zh', eng: 'en', esp: 'es', ger: 'de', deu: 'de', fre: 'fr', fra: 'fr', por: 'pt', vie: 'vi', tha: 'th', ind: 'id', in: 'id' };
+    function m(tag) {
+      if (tag == null) return null;
+      var raw = String(tag).trim();
+      if (K.indexOf(raw) !== -1) return raw;
+      var t = raw.toLowerCase().replace(/_/g, '-').trim();
+      if (!t) return null;
+      var c = A[t] || A[t.split('-')[0]] || t.split('-')[0];
+      return K.indexOf(c) !== -1 ? c : null;
+    }
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) { var r = /[?&]lang=([^&#]+)/.exec(location.search || ''); q = r ? decodeURIComponent(r[1]) : null; }
+    var l = m(q);
+    if (!l) { try { l = m(localStorage.getItem('malpop_vi_lang_v1')); } catch (e2) {} }
+    if (!l) {
+      var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) { var h = m(prefs[i]); if (h) { l = h; break; } }
+    }
+    if (!l) l = 'en';
+    if (l === 'en') return;
+    var d = document.documentElement;
+    d.lang = l;
+    d.className += (d.className ? ' ' : '') + 'mp-i18n-wait';
+    var shown = false;
+    function show() { if (shown) return; shown = true; d.classList.remove('mp-i18n-wait'); d.classList.add('mp-i18n-ready'); }
+    window.__mpI18nReveal = show;
+    setTimeout(function () {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 60); });
+      else show();
+    }, 450);
+    setTimeout(show, 6000);
+  } catch (e3) {}
+})();
+</script>
+<style>html.mp-i18n-wait body{opacity:0}html.mp-i18n-ready body{opacity:1;transition:opacity .12s ease}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="google" content="notranslate">
@@ -36,7 +76,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json?v=16000">
-<link rel="stylesheet" href="styles.css?v=20270102scrollux2">
+<link rel="stylesheet" href="styles.css?v=20270102fouc1">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
 <link rel="stylesheet" href="hermes.css?v=20270102why">
 <link rel="stylesheet" href="taboos.css?v=20270102a">
@@ -585,11 +625,6 @@
         <span class="price"><b>$49.99</b><small data-i18n="perYr">/yr</small></span>
         <span class="price-sub" data-i18n="priceYearlySub">7-day trial at launch · $4.17/mo</span>
       </button>
-      <button class="price-card price-card-wide" type="button" data-plan="lifetime" aria-pressed="false">
-        <span class="price-tag" data-i18n="priceLifetime">Launch Lifetime</span>
-        <span class="price"><b>$24.99</b><small data-i18n="once">once</small></span>
-        <span class="price-sub" data-i18n="priceLifetimeSub">Launch price · keep forever</span>
-      </button>
     </div>
     <button class="btn-primary big pro-cta" id="proCtaBtn" type="button" data-i18n="proCta">Pro opens at Google Play launch</button>
     <p class="pro-fine" data-i18n="proFine">This web preview is open to browse. Pro unlocks with Google Play billing when the app launches.</p>
@@ -661,7 +696,7 @@
 <script src="malpop-phonetic.min.js?v=20270102v12" defer></script>
 <script src="lang-picker.js?v=20270102lp2"></script>
 <script src="data-i18n-desc.js?v=20270102desc2"></script>
-<script src="app.js?v=20270102desc2"></script>
+<script src="app.js?v=20270102fouc1"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
 <script src="scroll-tabs.js?v=20270102scrollux2" defer></script>
 <!-- ✨ MalPop Passport Stamp (Daily Passport Stamp) — listen to one line a day → a quiet orange stamp (localStorage · 0 cost) -->
