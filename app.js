@@ -21183,6 +21183,8 @@
   /* ═══════════════ Init ═══════════════ */
   function detectLang() {
     var saved = store.get(LS.lang);
+    /* 🌐 Wave 2 (2027-01-02) — URL ?lang= → localStorage → navigator.languages → app default */
+    if (window.MalPopLangPick) { var lpPick = window.MalPopLangPick.initial(LANGS, saved); if (lpPick && LANGS.indexOf(lpPick) !== -1) return lpPick; }
     if (saved && LANGS.indexOf(saved) !== -1) return saved;
     try {
       var nav = String(navigator.language || navigator.userLanguage || '').toLowerCase();
