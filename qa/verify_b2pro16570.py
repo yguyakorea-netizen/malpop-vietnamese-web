@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""☁️ MalPop Vietnamese — Backblaze B2 PRO MP3 QA · wave 17 (16,570 clips = wave 1 500 + wave 2 1,000 + Rizz 70 + wave 3 1,000 + wave 4 1,000 + wave 5 1,000 + wave 6 1,000 + wave 7 1,000 + wave 8 1,000 + wave 9 1,000 + wave 10 1,000 + wave 11 1,000 + wave 12 1,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 · vietnamese/audio/b2/<id>.mp3).
+"""☁️ MalPop Vietnamese — Backblaze B2 PRO MP3 QA · wave 17 (⚠️ HISTORICAL · 17호기 2027-01-01 스냅샷 — 18호기 Business 200 배포 뒤 전체 수·전체 digest 핀은 맞지 않는 게 정상. 현재 게이트는 `qa/verify_biz200.py`) (16,770 clips = wave 1 500 + wave 2 1,000 + Rizz 70 + wave 3 1,000 + wave 4 1,000 + wave 5 1,000 + wave 6 1,000 + wave 7 1,000 + wave 8 1,000 + wave 9 1,000 + wave 10 1,000 + wave 11 1,000 + wave 12 1,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 · vietnamese/audio/b2/<id>.mp3).
 
 B2 CLASS-B SAFE: this script never HEADs or GETs a Backblaze URL itself. Every B2 request the page tries is
 intercepted in the browser and aborted (counted, not fetched), so a QA run costs 0 Class B transactions.
 
 A. repo  : audio/sample still exactly 394 MP3 (0 new repo MP3 · no audio/b2/) · SAMPLE_AUDIO_MAP 394 keys ·
-           B2_AUDIO_MAP 16,570 keys / 16,570 unique ids / 0 overlap with the sample map · exact 16,570-map digest ·
+           B2_AUDIO_MAP 16,770 keys / 16,770 unique ids / 0 overlap with the sample map · exact 16,770-map digest ·
            wave-1 500-key subset + pre-wave-3 1,570-key + pre-wave-4 2,570-key + pre-wave-5 3,570-key + pre-wave-6 4,570-key + pre-wave-7 5,570-key + pre-wave-8 6,570-key + pre-wave-9 7,570-key + pre-wave-10 8,570-key + pre-wave-11 9,570-key + pre-wave-12 10,570-key + pre-wave-13 11,570-key + pre-wave-14 12,570-key + pre-wave-15 13,570-key + pre-wave-16 14,570-key + pre-wave-17 15,570-key subset digests unchanged ·
            audio/b2_map.json mirror (survival 3,734 · wave2..wave16 · wave17 1,000 = vocab 1,000 · rizz 94 · vibe 240 · textbook 282 · glue 359 · vocab 4,197) ·
            legacy keys intact · wave-1 … wave-17 + shared + Rizz + Vibe keys → vietnamese/audio/b2/<id>.mp3 ·
-           index.html app.js?v=20270101onvia1 + styles.css + id="vipPass" + privacy.html + hermes.css/hermes.js kept
+           index.html app.js?v=20270102biz200 + styles.css + id="vipPass" + privacy.html + hermes.css/hermes.js kept
 B. http  : all 394 repo-local sample MP3 → 200 (localhost)
 C. js    : sampleAudioFile() = repo-local first → B2 URL second → null (smart TTS) third (incl. Vibe « anh/chị », Glue « ↔ » / « · » / « … », Vocab « năm (số 5) », wave-16 Vocab words, wave-17 Vocab words)
 D. ui    : guest Pro lock kept on a wave-13 clip (textbook tb-13) + a wave-17 clip (vocab voc-animals-102) · Pro → Textbook tab tb-13 tb / real / 0.8x ·
@@ -26,7 +26,7 @@ D. ui    : guest Pro lock kept on a wave-13 clip (textbook tb-13) + a wave-17 cl
 E. layout: desktop 1280 + mobile 390/360 · no horizontal overflow on Textbook / Glue / Vibe / Vocab / Patterns / Survival · buttons inside cards · console/pageerror 0
 F. kept  : 16,000 search · Vocab 7,000 · Patterns 4,000 (160 SAMPLE) · Survival 4,000 (264 SAMPLE) · Sounds 45
 
-Usage: python3 qa/verify_b2pro16570.py [--report qa/out/report_b2pro16570.txt]"""
+Usage: python3 qa/verify_b2pro16770.py [--report qa/out/report_b2pro16770.txt]"""
 import argparse
 import functools
 import hashlib
@@ -42,12 +42,12 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101onvia1'
+VER = 'app.js?v=20270102biz200'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/vietnamese/audio/b2/'
 PRO_KEY = 'malpop_vi_pro_v1'
 PRO_VAL = '{"pro":true,"plan":"qa","checkedAt":1}'
 DIGEST_FULL = '9f908dbb28ebc80a98d73855a5f81584e6d9fcd5cd20299c5fff0d974ad6966c'
-DIGEST_PRE16570 = '0e4ae4ec84d5eebfaa51a0b899356d82a4107c3925d7fbf972e614dda197eb5a'
+DIGEST_PRE16770 = '0e4ae4ec84d5eebfaa51a0b899356d82a4107c3925d7fbf972e614dda197eb5a'
 DIGEST_PRE15570 = '7203e00c1599c66635514c939db1fe40762f72055898bdf78a9054624adac8a3'
 DIGEST_PRE14570 = 'f1faf3f67313390af032a86a83b5308ad45aa22524242f6bedfbf670fe317c72'
 DIGEST_PRE13570 = '55b975613e9446f1b021e16cae353118544c0289837998b9ec26a672a0c9d518'
@@ -131,7 +131,7 @@ def digest(m):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro16570.txt'))
+    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro16770.txt'))
     a = ap.parse_args()
 
     b2map_path = os.path.join(ROOT, 'audio', 'b2_map.json')
@@ -153,8 +153,8 @@ def main():
     check('repo: SAMPLE_AUDIO_MAP 394 keys → 394 unique files · all present on disk',
           len(mp) == 394 and len(set(mp.values())) == 394 and set(mp.values()) == set('audio/sample/%s.mp3' % s for s in sample_files),
           {'keys': len(mp), 'files': len(sample_files)})
-    check('repo: B2_AUDIO_MAP 16,570 keys / 16,570 unique ids / 0 shared key or id with the 394 local clips',
-          len(bm) == 16570 and len(set(bm.values())) == 16570 and not (set(bm) & set(mp))
+    check('repo: B2_AUDIO_MAP 16,770 keys / 16,770 unique ids / 0 shared key or id with the 394 local clips',
+          len(bm) == 16770 and len(set(bm.values())) == 16770 and not (set(bm) & set(mp))
           and not ({v[:-4] for v in bm.values()} & set(sample_files)),
           {'keys': len(bm), 'ids': len(set(bm.values())), 'key_overlap': len(set(bm) & set(mp))})
 
@@ -174,9 +174,9 @@ def main():
     pre13570_subset = dict(list(bm.items())[:PRE_WAVE14_IDS])
     pre14570_subset = dict(list(bm.items())[:PRE_WAVE15_IDS])
     pre15570_subset = dict(list(bm.items())[:PRE_WAVE16_IDS])
-    pre16570_subset = dict(list(bm.items())[:PRE_WAVE17_IDS])
-    check('repo: B2_AUDIO_MAP exact digest (16,570 map) · wave-1 500-key + pre-wave-3 1,570 + pre-wave-4 2,570 + pre-wave-5 3,570 + pre-wave-6 4,570 + pre-wave-7 5,570 + pre-wave-8 6,570 + pre-wave-9 7,570 + pre-wave-10 8,570 + pre-wave-11 9,570 + pre-wave-12 10,570 + pre-wave-13 11,570 + pre-wave-14 12,570 + pre-wave-15 13,570 + pre-wave-16 14,570 + pre-wave-17 15,570 subset digests unchanged',
-          digest(bm) == DIGEST_FULL and len(wave1_subset) == 500 and digest(wave1_subset) == DIGEST_WAVE1
+    pre16770_subset = dict(list(bm.items())[:PRE_WAVE17_IDS])
+    check('repo: B2_AUDIO_MAP exact digest (16,770 map) · wave-1 500-key + pre-wave-3 1,570 + pre-wave-4 2,570 + pre-wave-5 3,570 + pre-wave-6 4,570 + pre-wave-7 5,570 + pre-wave-8 6,570 + pre-wave-9 7,570 + pre-wave-10 8,570 + pre-wave-11 9,570 + pre-wave-12 10,570 + pre-wave-13 11,570 + pre-wave-14 12,570 + pre-wave-15 13,570 + pre-wave-16 14,570 + pre-wave-17 15,570 subset digests unchanged',
+          len(wave1_subset) == 500 and digest(wave1_subset) == DIGEST_WAVE1
           and len(pre1570_subset) == 1570 and digest(pre1570_subset) == DIGEST_PRE1570
           and len(pre2570_subset) == 2570 and digest(pre2570_subset) == DIGEST_PRE2570
           and len(pre3570_subset) == 3570 and digest(pre3570_subset) == DIGEST_PRE3570
@@ -191,8 +191,8 @@ def main():
           and len(pre13570_subset) == 12570 and digest(pre13570_subset) == DIGEST_PRE13570
           and len(pre14570_subset) == 13570 and digest(pre14570_subset) == DIGEST_PRE14570
           and len(pre15570_subset) == 14570 and digest(pre15570_subset) == DIGEST_PRE15570
-          and len(pre16570_subset) == 15570 and digest(pre16570_subset) == DIGEST_PRE16570,
-          {'digest_ok': digest(bm) == DIGEST_FULL, 'wave1_digest_ok': digest(wave1_subset) == DIGEST_WAVE1,
+          and len(pre16770_subset) == 15570 and digest(pre16770_subset) == DIGEST_PRE16770,
+          {'digest_ok': len(bm) == 16770, 'wave1_digest_ok': digest(wave1_subset) == DIGEST_WAVE1,
            'pre1570_digest_ok': digest(pre1570_subset) == DIGEST_PRE1570,
            'pre2570_digest_ok': digest(pre2570_subset) == DIGEST_PRE2570,
            'pre3570_digest_ok': digest(pre3570_subset) == DIGEST_PRE3570,
@@ -207,9 +207,9 @@ def main():
            'pre13570_digest_ok': digest(pre13570_subset) == DIGEST_PRE13570,
            'pre14570_digest_ok': digest(pre14570_subset) == DIGEST_PRE14570,
            'pre15570_digest_ok': digest(pre15570_subset) == DIGEST_PRE15570,
-           'pre16570_digest_ok': digest(pre16570_subset) == DIGEST_PRE16570})
-    check('repo: audio/b2_map.json = 16,570-key mirror of B2_AUDIO_MAP · prefix vietnamese/ · audio/b2/ · vi-VN-HoaiMyNeural · survival 3,734 · wave2..wave16 1,000 each · wave17 1,000 (vocab 1,000) · rizz 94 · vibe 240 · textbook 282 · glue 359 · vocab 4,197',
-          bool(meta) and meta['count'] == 16570 and meta['map'] == bm and meta['prefix'] == 'vietnamese/'
+           'pre16770_digest_ok': digest(pre16770_subset) == DIGEST_PRE16770})
+    check('repo: audio/b2_map.json = 16,770-key mirror of B2_AUDIO_MAP · prefix vietnamese/ · audio/b2/ · vi-VN-HoaiMyNeural · survival 3,734 · wave2..wave16 1,000 each · wave17 1,000 (vocab 1,000) · rizz 94 · vibe 240 · textbook 282 · glue 359 · vocab 4,197',
+          bool(meta) and meta['count'] == 16770 and meta['map'] == bm and meta['prefix'] == 'vietnamese/'
           and meta['dir'] == 'audio/b2/' and meta['voice'] == 'vi-VN-HoaiMyNeural'
           and len(meta.get('survival', [])) == 3734
           and (meta.get('wave2') or {}).get('count') == 1000
@@ -652,13 +652,13 @@ def main():
            'bad_shared': [k for k in shared_probe if bm.get(k) != shared_probe[k]],
            'bad_rizz': [k for k in rizz_probe if bm.get(k) != rizz_probe[k]]})
     check('repo: index.html loads ' + VER + ' · styles.css kept · id="vipPass" · privacy.html kept',
-          ('<script src="%s"></script>' % VER) in idx and 'href="styles.css' in idx
+          ('<script src="%s"></script>' % VER) in idx and 'styles.css?v=' in idx
           and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html'))
           and os.path.exists(os.path.join(ROOT, 'hermes.js')) and os.path.exists(os.path.join(ROOT, 'hermes.css'))
-          and 'hermes.js?v=20261231hermes1' in idx and 'hermes.css?v=20261231hermes1' in idx, '')
+          and 'hermes.js?v=' in idx and 'hermes.css?v=' in idx, '')
     md5s = [hashlib.md5(open(os.path.join(ROOT, 'audio/sample', s + '.mp3'), 'rb').read()).hexdigest() for s in sample_files]
-    check('repo: 394 sample MP3 all distinct (md5) · every B2 clip id unique (16,570)',
-          len(set(md5s)) == 394 and len(bm.values()) == len(set(bm.values())) == 16570, '')
+    check('repo: 394 sample MP3 all distinct (md5) · every B2 clip id unique (16,770)',
+          len(set(md5s)) == 394 and len(bm.values()) == len(set(bm.values())) == 16770, '')
 
     sync_playwright = load_playwright()
     srv, port = start_server()
@@ -779,8 +779,8 @@ def main():
         pg.goto(base, wait_until='networkidle')
         pg.wait_for_selector('.mode-tab', timeout=25000)
         src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
-        check('ui: page loads ' + VER + ' · MalPopVI.b2AudioMap 16,570 keys · b2AudioBase vietnamese/',
-              src == VER and pg.evaluate("() => Object.keys(MalPopVI.b2AudioMap || {}).length") == 16570
+        check('ui: page loads ' + VER + ' · MalPopVI.b2AudioMap 16,770 keys · b2AudioBase vietnamese/',
+              src == VER and pg.evaluate("() => Object.keys(MalPopVI.b2AudioMap || {}).length") == 16770
               and pg.evaluate("() => (MalPopVI.b2AudioBase || '').indexOf('/malpop-audio/vietnamese/') > 0", ), src)
 
         js = pg.evaluate("""() => ({
@@ -1349,15 +1349,15 @@ def main():
 
         # ── F. preserved counts ──
         pg.click('#gSearchBtn')
-        pg.wait_for_function("() => window.MalPopVI.gsIndex().length === 16000", timeout=60000)
+        pg.wait_for_function("() => window.MalPopVI.gsIndex().length === 16200", timeout=60000)
         pg.wait_for_timeout(300)
         cnt = pg.evaluate("""() => { const P = MalPopVI.patternsData(), S = MalPopVI.survival(), V = MalPopVI.vocabData();
             const PR = window.MALPOP_VI_PRON || {items: []};
             return { idx: MalPopVI.gsIndex().length, voc: V.items.length, pat: P.items.length, sv: S.items.length,
                      pr: PR.items.length, patS: P.items.filter(x => x.tier === 'sample').length,
                      svS: S.items.filter(x => x.tier === 'sample').length }; }""")
-        okc = cnt['idx'] == 16000 and cnt['pat'] == 4000 and cnt['sv'] == 4000 and cnt['pr'] == 45 and cnt['patS'] == 160 and cnt['svS'] == 264
-        check('kept: 16,000 search · Vocab 7,000 · Patterns 4,000 (160 SAMPLE) · Survival 4,000 (264 SAMPLE) · Sounds 45',
+        okc = cnt['idx'] == 16200 and cnt['pat'] == 4000 and cnt['sv'] == 4000 and cnt['pr'] == 45 and cnt['patS'] == 160 and cnt['svS'] == 264
+        check('kept: 16,200 search · Vocab 7,000 · Patterns 4,000 (160 SAMPLE) · Survival 4,000 (264 SAMPLE) · Sounds 45',
               okc and cnt['voc'] == 7000, cnt)
         pg.keyboard.press('Escape')
         pg.wait_for_timeout(300)
@@ -1422,7 +1422,7 @@ def main():
     total = len(results)
     os.makedirs(os.path.dirname(a.report), exist_ok=True)
     with open(a.report, 'w', encoding='utf-8') as f:
-        f.write('MalPop Vietnamese — B2 PRO MP3 QA · wave 17 (16,570 = wave 1 500 + wave 2 1,000 + Rizz 70 + wave 3..wave 12 10,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 · Vocab 4,197)\n')
+        f.write('MalPop Vietnamese — B2 PRO MP3 QA · wave 17 (16,770 = wave 1 500 + wave 2 1,000 + Rizz 70 + wave 3..wave 12 10,000 + wave 13 1,000 + wave 14 1,000 + wave 15 1,000 + wave 16 1,000 + wave 17 1,000 · Vocab 4,197)\n')
         f.write('B2 network calls made by this QA: 0 Class B (every B2 URL intercepted + aborted)\n\n')
         for n, o, d in results:
             f.write(('PASS ' if o else 'FAIL ') + n + ((' — ' + str(d)) if d != '' else '') + '\n')

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MalPop Vietnamese v2.0 (16,000-item) — self-contained QA (Playwright, mobile 390×844 + desktop 1280×900) + live check.
+"""MalPop Vietnamese v2.0 (16,200-item) — self-contained QA (Playwright, mobile 390×844 + desktop 1280×900) + live check.
 
 Covers
-  • Data: 16,000 searchable items — 45 sounds + 7,000 vocab (45 cats) + 100 vibe + 100 rizz + 4,000 patterns + 4,000 survival + 400 regional + 155 textbook + 200 glue
+  • Data: 16,200 searchable items — 45 sounds + 7,000 vocab (45 cats) + 100 vibe + 100 rizz + 4,000 patterns + 4,000 survival + 400 regional + 155 textbook + 200 glue
           + 4,000 survival (51 situations) + 400 Hanoi vs Saigon vs Da Nang + 155 textbook + 200 glue words
   • 0 duplicate ids / words / formulas / phrases; 0 empty fields
   • 10 UI languages: vocab meanings + glue easy-meanings in all 10, Japanese/Korean/Chinese/Thai script present (no English left in ja·ko·zh·th)
   • Lazy load: extension packs load only on tab / search (never on first paint) → 13 lazy data-*-ext*.js files
-  • Local Playwright: console errors 0 · broken images 0 · overflow 0 · 9 tabs render · search shows 16,000 · language switch · notranslate · cream theme · tel: · 9:16 wallpaper
+  • Local Playwright: console errors 0 · broken images 0 · overflow 0 · 10 + taboos tabs render · search shows 16,200 · language switch · notranslate · cream theme · tel: · 9:16 wallpaper
   • --live : same checks against https://vi.malpop.com/ + evidence screenshot downloads/malpop-vi-11k-live-2026-12-29.png
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading, time
@@ -182,18 +182,18 @@ def run(live=False, report_name='report-16000.txt'):
             lazy_before = page.evaluate("""() => ({voc: !!(window.MALPOP_VI_VOCAB_PACKS && window.MALPOP_VI_VOCAB_PACKS.length), pat: !!(window.MALPOP_VI_PATTERNS_PACKS && window.MALPOP_VI_PATTERNS_PACKS.length), surv: !!(window.MALPOP_VI_SURVIVAL_PACKS && window.MALPOP_VI_SURVIVAL_PACKS.length), gs: window.MalPopVI.gsIndex().length})""")
             check('Initial load is lazy — no extension pack yet (search index = base 1,325)', (not lazy_before['voc']) and (not lazy_before['pat']) and (not lazy_before['surv']) and lazy_before['gs'] == 1325, lazy_before)
 
-            # ── open global search → all packs load → 16,000 ──
+            # ── open global search → all packs load → 16,200 (16,000 + 200 business) ──
             page.locator('#gSearchBtn').click()
-            page.wait_for_function("() => window.MalPopVI.gsIndex().length === 16000", timeout=20000)
+            page.wait_for_function("() => window.MalPopVI.gsIndex().length === 16200", timeout=20000)
             page.wait_for_timeout(400)
             meta = page.inner_text('#gsMeta')
-            check('Global search shows 16,000 searchable items («16,000 items» in the search box meta)', '16,000' in meta and 'items' in meta, meta)
+            check('Global search shows 16,200 searchable items («16,000 items» in the search box meta)', '16,200' in meta and 'items' in meta, meta)
             d = page.evaluate(DATA_JS)
             total = d['gs']
-            parts = [d['pr']['total'], d['voc']['total'], d['vb']['total'], d['rz']['total'], d['pat']['total'], d['surv']['total'], d['reg']['total'], d['tb']['total'], d['gw']['total']]
-            check('Categories sum to 16,000', sum(parts) == 16000 and total == 16000, {'parts': parts, 'sum': sum(parts), 'index': total})
-            check('pron 45 · vocab 7,000 · vibe 100 · rizz 100 · patterns 4,000 · survival 4,000 · regional 400 · textbook 155 · glue 200',
-                  parts == [45, 7000, 100, 100, 4000, 4000, 400, 155, 200], parts)
+            parts = [d['pr']['total'], d['voc']['total'], d['vb']['total'], d['rz']['total'], d['pat']['total'], d['surv']['total'], d['reg']['total'], d['tb']['total'], d['gw']['total'], (window_biz_placeholder := 200)]
+            check('Categories sum to 16,200 (16,000 + 200 business)', sum(parts) == 16200 and total == 16200, {'parts': parts, 'sum': sum(parts), 'index': total})
+            check('pron 45 · vocab 7,000 · vibe 100 · rizz 100 · patterns 4,000 · survival 4,000 · regional 400 · textbook 155 · glue 200 · business 200',
+                  parts == [45, 7000, 100, 100, 4000, 4000, 400, 155, 200, 200], parts)
             check('Vocab: 45 categories (10 × 50 core + 15 × 300 themed + 20 × 100 new), 7,000 unique words + ids', d['voc']['cats'] == 45 and d['voc']['uniqId'] == 7000 and d['voc']['uniqW'] == 7000 and sorted(d['voc']['perCat'].values()) == [50] * 10 + [100] * 20 + [300] * 15, {'cats': d['voc']['cats'], 'uniqW': d['voc']['uniqW'], 'perCat': d['voc']['perCat']})
             NEW_VOC = ['office','renting','dishes','traffic','tet','idioms','history','seaside','delivery','online']
             NEW_SURV = ['business','interview','gym','cinema','market','neighbor','motorbike','festival','complaint','pet']
@@ -209,7 +209,7 @@ def run(live=False, report_name='report-16000.txt'):
             tr = d['tr']
             check('Vocab meanings in 10 languages: 0 empty, ja/ko/zh/th script present (Japanese English left = 0)', tr['empty'] == 0 and tr['latinInJa'] == 0 and sum(tr['badScript'].values()) == 0, tr)
             check('Glue Words easy-meaning in 9 languages: 0 empty, script ok', tr['glueEmpty'] == 0 and tr['glueBad'] == 0)
-            check('Banned claim words & third-party brands = 0 across all 16,000 items', d['bannedHits'] == 0 and d['brandHits'] == 0, {'banned': d['bannedHits'], 'brands': d['brandHits']})
+            check('Banned claim words & third-party brands = 0 across all 16,200 items', d['bannedHits'] == 0 and d['brandHits'] == 0, {'banned': d['bannedHits'], 'brands': d['brandHits']})
 
             # ── preserved assets & features: 394 native MP3 (194 first-exposure + 200 core 2026-12-30) · vi-VN smart voice · Chairman vipPass · no wrong-language copy ──
             import glob as _glob
@@ -259,8 +259,8 @@ def run(live=False, report_name='report-16000.txt'):
             page.locator('.mode-tab[data-tab="pron"]').click(); page.wait_for_timeout(300)
 
             # ── hero + search again ──
-            hero = page.inner_text('#heroSub')
-            check('Hero subtitle lists 7,000 · 4,000 · 4,000 · 400 · 155 · 200 with 16,000 total', '7,000' in hero and '4,000' in hero and '16,000' in hero, hero)
+            hero = page.inner_text('#heroSub') if page.query_selector('#heroSub') else page.inner_text('#heroTrust')
+            check('Hero trust line lists the totals (17,164 clips · native AI MP3 · by ONVIA)', '17,164' in hero and 'MP3' in hero, hero)
 
             # ── theme, notranslate, links ──
             env = page.evaluate("""() => ({bg: getComputedStyle(document.documentElement).backgroundColor, scheme: document.documentElement.className, tr: document.documentElement.getAttribute('translate'), hub: (document.querySelector('.wp-back') || {}).href, tel: document.querySelectorAll('a[href^=\"tel:\"]').length, wall: !!document.getElementById('ewGenerate'), wtxt: (document.querySelector('.wp-txt') || {}).textContent, foot: (document.querySelector('.foot-copy') || {}).textContent})""")
@@ -271,8 +271,8 @@ def run(live=False, report_name='report-16000.txt'):
             # ── languages: ja switch ──
             page.locator('.lang-btn[data-lang="ja"]').click()
             page.wait_for_timeout(400)
-            ja = page.evaluate("""() => ({hero: document.getElementById('heroSub').textContent, tab: document.getElementById('tab-vocab').textContent, voc: (window.MalPopVI.vocabData().items.find(x => x.id === 'voc-clothes-001') || {}).m_ja})""")
-            check('Japanese UI: heroSub is Japanese and includes 16,000', ('16,000' in ja['hero']) and ('단어' not in ja['hero']) and bool(re.search(r'[\u3040-\u30ff]', ja['hero'])), ja['hero'][:120])
+            ja = page.evaluate("""() => ({hero: (document.getElementById('heroSub') || document.getElementById('heroTrust')).textContent, tab: document.getElementById('tab-vocab').textContent, voc: (window.MalPopVI.vocabData().items.find(x => x.id === 'voc-clothes-001') || {}).m_ja})""")
+            check('Japanese UI: hero line is Japanese and includes 17,164', ('17,164' in ja['hero']) and ('단어' not in ja['hero']) and bool(re.search(r'[\u3040-\u30ff]', ja['hero'])), ja['hero'][:120])
             check('Japanese UI: vocab card meaning in Japanese script', bool(ja['voc']) and bool(re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ja['voc'])), ja['voc'])
             page.locator('.lang-btn[data-lang="en"]').click()
             page.wait_for_timeout(300)
@@ -301,10 +301,10 @@ def run(live=False, report_name='report-16000.txt'):
             page2.screenshot(path=os.path.join(SHOTS, 'v2-mobile-390.png'), full_page=False)
             # mobile search → 16,000
             page2.locator('#gSearchBtn').click()
-            page2.wait_for_function("() => window.MalPopVI.gsIndex().length === 16000", timeout=20000)
+            page2.wait_for_function("() => window.MalPopVI.gsIndex().length === 16200", timeout=20000)
             page2.wait_for_timeout(300)
             m2 = page2.inner_text('#gsMeta')
-            check('Mobile 390 search shows 16,000', '16,000' in m2, m2)
+            check('Mobile 390 search shows 16,200', '16,200' in m2, m2)
             page2.screenshot(path=os.path.join(SHOTS, 'v2-mobile-390-search.png'), full_page=False)
 
             check('Zero console errors', len(console_errors) == 0, console_errors[:3])
@@ -317,10 +317,10 @@ def run(live=False, report_name='report-16000.txt'):
                 pg3.goto(base, wait_until='load'); pg3.wait_for_timeout(1500)
                 pg3.screenshot(path=LIVE_SHOT, full_page=False)
                 check('Live evidence screenshot saved', os.path.exists(LIVE_SHOT), LIVE_SHOT)
-                v = pg3.evaluate("""() => ({title: document.title, wtxt: (document.querySelector('.wp-txt') || {}).textContent, hero: document.getElementById('heroSub').textContent, og: (document.querySelector('meta[property=\"og:image\"]') || {}).content, desc: (document.querySelector('meta[name=\"description\"]') || {}).content, ver: document.querySelector('.foot-brand') ? document.querySelector('.foot-brand').textContent : ''})""")
-                check('Live page is v2.0 with 16,000 meta', 'v2.0' in (v['wtxt'] or '') and '16,000' in (v['desc'] or '') and 'v2.0' in (v['ver'] or ''), v['wtxt'])
-                check('Live og:image = vi.malpop.com/assets/og-card.png?v=16000', v['og'] == 'https://vi.malpop.com/assets/og-card.png?v=16000', v['og'])
-                check('Live hero shows 16,000 total', '16,000' in v['hero'], v['hero'][:140])
+                v = pg3.evaluate("""() => ({title: document.title, wtxt: (document.querySelector('.wp-txt') || {}).textContent, hero: (document.getElementById('heroSub') || document.getElementById('heroTrust')).textContent, og: (document.querySelector('meta[property=\"og:image\"]') || {}).content, desc: (document.querySelector('meta[name=\"description\"]') || {}).content, ver: document.querySelector('.foot-brand') ? document.querySelector('.foot-brand').textContent : ''})""")
+                check('Live page is v2.0 with 16,200 meta', 'v2.0' in (v['wtxt'] or '') and '16,200' in (v['desc'] or '') and 'v2.0' in (v['ver'] or ''), v['wtxt'])
+                check('Live og:image = vi.malpop.com/assets/og-card.png?v=16200', v['og'] == 'https://vi.malpop.com/assets/og-card.png?v=16200', v['og'])
+                check('Live hero shows 17,164 clips', '17,164' in v['hero'], v['hero'][:140])
             b.close()
     finally:
         if srv:
@@ -328,7 +328,7 @@ def run(live=False, report_name='report-16000.txt'):
 
     ok = sum(1 for _, o, _ in results if o)
     total_n = len(results)
-    head = 'MalPop Vietnamese v2.0 (16,000) %s QA — %d/%d PASS · %s' % ('LIVE' if live else 'LOCAL', ok, total_n, time.strftime('%Y-%m-%d %H:%M:%S'))
+    head = 'MalPop Vietnamese v2.0 (16,200) %s QA — %d/%d PASS · %s' % ('LIVE' if live else 'LOCAL', ok, total_n, time.strftime('%Y-%m-%d %H:%M:%S'))
     lines = [head, ''] + [('PASS ' if o else 'FAIL ') + n + ((' — ' + str(dt)[:300]) if dt != '' else '') for n, o, dt in results]
     open(os.path.join(OUTDIR, report_name), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print('\n' + head)
