@@ -18017,7 +18017,7 @@
     if (!p) return '';
     return '<div class="' + (cls || 'phonetic') + ' notranslate"' + phonLangAttr() + ' translate="no">' + esc(p) + '</div>';
   }
-  /* 🔤 v1.2 tone legend — cn 4성조(¹높게 ²올림 ³내렸다올림 ⁴내림) · vi 6성조(²내림 ³올림 ⁴꺾임 ⁵끊어올림 ⁶무겁게)
+  /* 🔤 v1.3 tone arrow legend — cn 4성조(→높게 ↗올림 ∨내렸다올림 ↘내림) · vi 6성조(↘내림 ↗올림 ∨꺾임 ∿끊어올림 ↓무겁게)
      ko/ja UI에서만 1줄 노출, 그 외 UI는 숨김 (엔진 toneLegend). */
   function toneLegendSync() {
     var el = $('#toneLegend');
@@ -21088,15 +21088,15 @@
      WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from an existing native MP3
      (repo-local audio/sample + Backblaze B2 · no new audio is generated). */
   var WHY_SCENES = {
-    travel: { text: "Cho mình một ly cà phê sữa đá.", roman: "cho minh mot lee ka feh suh-uh DAH.", phon: { ko: "쪼 민² 못⁶ 리 까² 페 슈어⁵ 다³.", ja: "チョ ミン² モット⁶ リー カフェー スア⁵ ダー³。" }, meaning: {
+    travel: { text: "Cho mình một ly cà phê sữa đá.", roman: "cho minh mot lee ka feh suh-uh DAH.", phon: { ko: "쪼 민↘ 못↓ 리 까↘ 페 슈어∿ 다↗.", ja: "チョ ミン↘ モット↓ リー カフェー スア∿ ダー↗。" }, meaning: {
       en: "One iced milk coffee, please.", ko: "베트남식 아이스 밀크커피 한 잔 주세요.", ja: "ベトナム風アイスミルクコーヒーを一杯ください。", zh: "来一杯越南冰奶咖啡。",
       es: "Un café con leche helado, por favor.", th: "ขอกาแฟนมเย็นหนึ่งแก้ว", fr: "Un café glacé au lait, s'il vous plaît.",
       de: "Einen Eiskaffee mit Milch, bitte.", id: "Satu kopi susu es, ya.", pt: "Um café gelado com leite, por favor." } },
-    love: { text: "Nụ cười của bạn làm ngày của mình tươi hơn.", roman: "noo KUH-EE kwa BAN lahm ngay kwa minh tuh-ee huhn.", phon: { ko: "누⁶ 꾸어이² 꾸아⁴ 반⁶ 람² 응아이² 꾸아⁴ 민² 뜨어이 헌.", ja: "ヌ⁶ クオイ² クア⁴ バン⁶ ラム² ガイ² クア⁴ ミン² トゥアイ ハン。" }, meaning: {
+    love: { text: "Nụ cười của bạn làm ngày của mình tươi hơn.", roman: "noo KUH-EE kwa BAN lahm ngay kwa minh tuh-ee huhn.", phon: { ko: "누↓ 꾸어이↘ 꾸아∨ 반↓ 람↘ 응아이↘ 꾸아∨ 민↘ 뜨어이 헌.", ja: "ヌ↓ クオイ↘ クア∨ バン↓ ラム↘ ガイ↘ クア∨ ミン↘ トゥアイ ハン。" }, meaning: {
       en: "Your smile makes my day brighter.", ko: "네 미소 덕분에 오늘 하루가 더 밝아져.", ja: "あなたの笑顔で一日が明るくなる。", zh: "你的笑容让我的这一天更明亮。",
       es: "Tu sonrisa hace mi día más brillante.", th: "รอยยิ้มของคุณทำให้วันของฉันสดใสขึ้น", fr: "Ton sourire rend ma journée plus lumineuse.",
       de: "Dein Lächeln macht meinen Tag heller.", id: "Senyummu membuat hariku lebih cerah.", pt: "Seu sorriso deixa o meu dia mais radiante." } },
-    work: { text: "Tôi học nhanh và tiếp thu phản hồi tốt.", roman: "toy hok NYANH va tyep too fan HOY TOT.", phon: { ko: "또이 혹⁶ 냐잉 바² 띠엡³ 투 판⁴ 호이² 똣³.", ja: "トイ ホック⁶ ニャイン ヴァ² ティエップ³ トゥ ファン⁴ ホイ² トット³。" }, meaning: {
+    work: { text: "Tôi học nhanh và tiếp thu phản hồi tốt.", roman: "toy hok NYANH va tyep too fan HOY TOT.", phon: { ko: "또이 혹↓ 냐잉 바↘ 띠엡↗ 투 판∨ 호이↘ 똣↗.", ja: "トイ ホック↓ ニャイン ヴァ↘ ティエップ↗ トゥ ファン∨ ホイ↘ トット↗。" }, meaning: {
       en: "I learn fast and take feedback well.", ko: "저는 빨리 배우고 피드백도 잘 받아들여요.", ja: "覚えが早く、フィードバックも素直に受け止めます。", zh: "我学得快，也很能接受反馈。",
       es: "Aprendo rápido y acepto bien los comentarios.", th: "ฉันเรียนรู้เร็วและรับฟังคำติชมได้ดี", fr: "J'apprends vite et j'accepte bien les retours.",
       de: "Ich lerne schnell und nehme Feedback gut an.", id: "Saya belajar cepat dan mudah menerima masukan.", pt: "Aprendo rápido e aceito bem o feedback." } }
