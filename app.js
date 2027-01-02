@@ -127,6 +127,37 @@
     v = obj[base + '_ko'];
     return v != null ? v : '';
   }
+
+  /* ── Wave 2 data i18n (stage 1) — English explanation fields follow the UI language ──
+     The English originals in data-*.js stay untouched; data-i18n-desc.js maps each English
+     source string to its translations, and txD() picks the current UI language. */
+  var DESC_I18N = window.MALPOP_VI_DESC_I18N || {};
+  function xLang() { return state.lang || 'en'; }
+  function txD(s) {
+    if (s == null) return '';
+    if (state.lang === 'en') return s;
+    var e = DESC_I18N[s];
+    if (!e) return s;
+    var v = e[state.lang];
+    return (v != null && v !== '') ? v : s;
+  }
+  function txDA(s) {
+    if (s == null) return '';
+    var e = DESC_I18N[s];
+    if (!e) return s;
+    var out = [s], k;
+    for (k in e) if (e[k]) out.push(e[k]);
+    return out.join(' ');
+  }
+  /* Part-of-speech codes (noun m. · verb · adj …) — data keeps the English code, the label follows the UI language */
+  var POS_LABELS = {"noun":{"ko":"명사","ja":"名詞","zh":"名词","es":"sust.","vi":"danh từ","th":"คำนาม","fr":"nom","de":"Subst.","id":"kata benda","pt":"subst."},"noun m.":{"ko":"남성 명사","ja":"男性名詞","zh":"阳性名词","es":"sust. m.","vi":"danh từ giống đực","th":"คำนามเพศชาย","fr":"nom m.","de":"Subst. m.","id":"kata benda maskulin","pt":"subst. m."},"noun f.":{"ko":"여성 명사","ja":"女性名詞","zh":"阴性名词","es":"sust. f.","vi":"danh từ giống cái","th":"คำนามเพศหญิง","fr":"nom f.","de":"Subst. f.","id":"kata benda feminin","pt":"subst. f."},"noun n.":{"ko":"중성 명사","ja":"中性名詞","zh":"中性名词","es":"sust. n.","vi":"danh từ giống trung","th":"คำนามเพศกลาง","fr":"nom n.","de":"Subst. n.","id":"kata benda netral","pt":"subst. n."},"noun pl.":{"ko":"복수 명사","ja":"複数名詞","zh":"复数名词","es":"sust. pl.","vi":"danh từ số nhiều","th":"คำนามพหูพจน์","fr":"nom pl.","de":"Subst. Pl.","id":"kata benda jamak","pt":"subst. pl."},"noun m. pl.":{"ko":"남성 복수 명사","ja":"男性複数名詞","zh":"阳性复数名词","es":"sust. m. pl.","vi":"danh từ giống đực số nhiều","th":"คำนามเพศชายพหูพจน์","fr":"nom m. pl.","de":"Subst. m. Pl.","id":"kata benda maskulin jamak","pt":"subst. m. pl."},"noun f. pl.":{"ko":"여성 복수 명사","ja":"女性複数名詞","zh":"阴性复数名词","es":"sust. f. pl.","vi":"danh từ giống cái số nhiều","th":"คำนามเพศหญิงพหูพจน์","fr":"nom f. pl.","de":"Subst. f. Pl.","id":"kata benda feminin jamak","pt":"subst. f. pl."},"noun m./f.":{"ko":"남성/여성 명사","ja":"男性・女性名詞","zh":"阳/阴性名词","es":"sust. m./f.","vi":"danh từ giống đực/cái","th":"คำนามเพศชาย/หญิง","fr":"nom m./f.","de":"Subst. m./f.","id":"kata benda maskulin/feminin","pt":"subst. m./f."},"verb":{"ko":"동사","ja":"動詞","zh":"动词","es":"verbo","vi":"động từ","th":"คำกริยา","fr":"verbe","de":"Verb","id":"kata kerja","pt":"verbo"},"adj":{"ko":"형용사","ja":"形容詞","zh":"形容词","es":"adj.","vi":"tính từ","th":"คำคุณศัพท์","fr":"adj.","de":"Adj.","id":"kata sifat","pt":"adj."},"adv":{"ko":"부사","ja":"副詞","zh":"副词","es":"adv.","vi":"trạng từ","th":"คำวิเศษณ์","fr":"adv.","de":"Adv.","id":"kata keterangan","pt":"adv."},"phrase":{"ko":"구","ja":"フレーズ","zh":"短语","es":"frase","vi":"cụm từ","th":"วลี","fr":"expression","de":"Phrase","id":"frasa","pt":"frase"},"interj":{"ko":"감탄사","ja":"間投詞","zh":"感叹词","es":"interj.","vi":"thán từ","th":"คำอุทาน","fr":"interj.","de":"Interj.","id":"kata seru","pt":"interj."},"prep":{"ko":"전치사","ja":"前置詞","zh":"介词","es":"prep.","vi":"giới từ","th":"คำบุพบท","fr":"prép.","de":"Präp.","id":"kata depan","pt":"prep."},"num":{"ko":"수사","ja":"数詞","zh":"数词","es":"num.","vi":"số từ","th":"คำบอกจำนวน","fr":"num.","de":"Num.","id":"kata bilangan","pt":"num."},"pron":{"ko":"대명사","ja":"代名詞","zh":"代词","es":"pron.","vi":"đại từ","th":"คำสรรพนาม","fr":"pron.","de":"Pron.","id":"kata ganti","pt":"pron."},"particle":{"ko":"조사","ja":"助詞","zh":"助词","es":"partícula","vi":"tiểu từ","th":"คำช่วย","fr":"particule","de":"Partikel","id":"partikel","pt":"partícula"},"onomatopoeia":{"ko":"의성어","ja":"擬音語","zh":"拟声词","es":"onomatopeya","vi":"từ tượng thanh","th":"คำเลียนเสียง","fr":"onomatopée","de":"Lautmalerei","id":"kata tiruan bunyi","pt":"onomatopeia"},"adj / noun":{"ko":"형용사 / 명사","ja":"形容詞 / 名詞","zh":"形容词 / 名词","es":"adj. / sust.","vi":"tính từ / danh từ","th":"คำคุณศัพท์ / คำนาม","fr":"adj. / nom","de":"Adj. / Subst.","id":"kata sifat / kata benda","pt":"adj. / subst."}};
+  function posLabel(p) {
+    if (!p) return '';
+    var L = POS_LABELS[p];
+    if (!L && String(p).toLowerCase() === 'pharase') L = POS_LABELS['phrase'];
+    if (!L) return p;
+    return L[state.lang] || p;
+  }
   function pick(localized) { return localized && localized[state.lang] != null ? localized[state.lang] : (localized ? localized.ko : ''); }
 
   /* ═══════════════ Data access ═══════════════ */
@@ -18190,7 +18221,7 @@
     el.hidden = false;
     el.className = 'cat-banner';
     el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sand') + '">' + esc(c.icon) + '</span>' +
-      '<div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(c.desc_en || '') + '</small></div>' +
+      '<div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(txD(c.desc_en || '')) + '</small></div>' +
       '<span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
   }
   function survCard(it) {
@@ -18286,7 +18317,7 @@
     if (!r) { el.hidden = true; return; }
     var n = regionalData().items.filter(function (it) { return it.region === r.id; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(r.tint || 'coral') + '">' + esc(r.flag) + '</span><div class="cat-txt"><b>' + esc(pickL(r, 'name')) + '</b><small>' + esc(r.desc_en || '') + '</small></div><span class="cat-free">' + n + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(r.tint || 'coral') + '">' + esc(r.flag) + '</span><div class="cat-txt"><b>' + esc(pickL(r, 'name')) + '</b><small>' + esc(txD(r.desc_en || '')) + '</small></div><span class="cat-free">' + n + '</span>';
   }
   function dialCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18303,7 +18334,7 @@
         '<span class="cmp-head-main">' +
           '<span class="cmp-tags"><span class="chip region-chip">' + esc(flag + ' ' + rname) + '</span><span class="cmp-num">#' + esc(num) + '</span>' +
           (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') + '</span>' +
-          '<span class="cmp-title">' + esc(it.scene) + '</span>' +
+          '<span class="cmp-title">' + esc(txD(it.scene)) + '</span>' +
           '<span class="cmp-preview notranslate" lang="vi" translate="no">' + esc(it.other) + '</span>' +
         '</span>' +
         '<span class="cmp-chev" aria-hidden="true">▾</span>' +
@@ -18319,7 +18350,7 @@
           '<span class="cmp-phrase"><span class="cmp-jp notranslate" lang="vi" translate="no">' + esc(it.other) + '</span>' + phonRow(it.other, '') + '</span>' +
           '<button class="cmp-listen" type="button" data-speak="' + esc(it.other) + '" data-lang="' + esc(lang) + '" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
         '</div>' +
-        '<div class="cmp-meaning"><span class="cmp-mean-lbl">' + esc(t('dialMeaning')) + '</span> <span class="notranslate" lang="vi" translate="no">' + esc(it.note) + '</span></div>' +
+        '<div class="cmp-meaning"><span class="cmp-mean-lbl">' + esc(t('dialMeaning')) + '</span> <span class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.note)) + '</span></div>' +
         '<div class="actions cmp-acts">' +
           '<button class="act act-soft" type="button" data-speak="' + esc(it.us) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('dialUs')) + ' 0.8x</button>' +
           '<button class="act act-soft" type="button" data-speak="' + esc(it.other) + '" data-lang="' + esc(lang) + '" data-rate="0.8" data-pulse="1">🐢 ' + esc(flag) + ' 0.8x</button>' +
@@ -18354,7 +18385,7 @@
     return '<article class="card tb-card' + (locked ? ' is-locked' : '') + '" data-id="' + esc(it.id) + '">' +
       '<div class="card-top">' +
         '<span class="chip tb-num">#' + esc(it.id.split('-').pop()) + '</span>' +
-        '<span class="chip tb-scene">' + esc(it.scene) + '</span>' +
+        '<span class="chip tb-scene">' + esc(txD(it.scene)) + '</span>' +
         (it.tier === 'sample' ? '<span class="sample-badge">' + esc(t('sample')) + '</span>' : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
       '</div>' +
       '<div class="tb-row tb-textbook">' +
@@ -18367,7 +18398,7 @@
         '<div class="tb-phrase"><div class="tb-jp notranslate" lang="vi" translate="no">' + esc(it.real) + '</div>' + phonRow(it.real, '') + '</div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.real) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenRealAria')) + '">🔊</button>' +
       '</div>' +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.note) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('noteTag')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.note)) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.real) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 0.8x</button>' +
         '<button class="act act-loop" type="button" data-loop3="' + esc(it.real) + '" aria-label="' + esc(t('loop3Aria')) + '">' + esc(t('loop3')) + '</button>' +
@@ -18428,7 +18459,7 @@
     var s = rows.filter(function (it) { return it.tier === 'sample'; }).length;
     el.hidden = false; el.className = 'cat-banner';
     el.innerHTML = '<span class="cat-ico tint-' + esc(lv.tint || 'sand') + '">' + esc(lv.icon) + '</span>' +
-      '<div class="cat-txt"><b>' + esc(pickL(lv, 'name')) + '</b><small>' + esc(lv.desc_en || '') + '</small></div>' +
+      '<div class="cat-txt"><b>' + esc(pickL(lv, 'name')) + '</b><small>' + esc(txD(lv.desc_en || '')) + '</small></div>' +
       '<span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
   }
   function patExHtml(ex, idx, pid) {
@@ -18524,7 +18555,7 @@
     if (!c) { el.hidden = true; return; }
     var n = businessData().items.filter(function (it) { return it.cat === c.id; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sky') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(c.desc_en || '') + '</small></div><span class="cat-free">' + n + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sky') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(txD(c.desc_en || '')) + '</small></div><span class="cat-free">' + n + '</span>';
   }
   function bizCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18584,7 +18615,7 @@
     if (!c) { el.hidden = true; return; }
     var n = humorData().items.filter(function (it) { return it.cat === c.id; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'violet') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(c.desc_en || '') + '</small></div><span class="cat-free">' + n + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'violet') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(txD(c.desc_en || '')) + '</small></div><span class="cat-free">' + n + '</span>';
   }
   function humCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18600,10 +18631,10 @@
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button>' +
       '</div>' +
       '<div class="hm-rows">' +
-        '<div class="hm-row hm-literal"><span class="hm-lbl">' + esc(t('humLiteral')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.literal) + '</p></div>' +
-        '<div class="hm-row hm-real"><span class="hm-lbl">' + esc(t('humReal')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.real) + '</p></div>' +
+        '<div class="hm-row hm-literal"><span class="hm-lbl">' + esc(t('humLiteral')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.literal)) + '</p></div>' +
+        '<div class="hm-row hm-real"><span class="hm-lbl">' + esc(t('humReal')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.real)) + '</p></div>' +
       '</div>' +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('humNunchi')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.nunchi) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('humNunchi')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.nunchi)) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.en) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -18651,7 +18682,7 @@
     if (!c) { el.hidden = true; return; }
     var n = literalData().items.filter(function (it) { return it.cat === c.id; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sky') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(c.desc_en || '') + '</small></div><span class="cat-free">' + n + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sky') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(txD(c.desc_en || '')) + '</small></div><span class="cat-free">' + n + '</span>';
   }
   function litCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18665,7 +18696,7 @@
       '<div class="lt-row lt-wrong"><span class="lt-lbl">❌ ' + esc(t('litWrong')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.wrong) + '</p></div>' +
       '<div class="lt-row lt-right"><span class="lt-lbl">✅ ' + esc(t('litRight')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.right) + '</p>' + phonRow(it.right, '') +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.right) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listen')) + '">🔊</button></div>' +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('litWhy')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.why) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('litWhy')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.why)) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(it.right) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.right) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -18709,7 +18740,7 @@
     el.hidden = false;
     var html = '<div class="conn-guide-head"><b>' + esc(t('connGuideTitle')) + '</b><small>' + esc(t('connGuideBody')) + '</small></div><ul class="conn-guide-list">';
     cats.forEach(function (c) {
-      html += '<li><span class="conn-guide-ico">' + esc(c.icon) + '</span><span class="conn-guide-txt"><b>' + esc(pickL(c, 'name')) + '</b><small class="notranslate" lang="vi" translate="no">' + esc(c.guide_en || '') + '</small></span></li>';
+      html += '<li><span class="conn-guide-ico">' + esc(c.icon) + '</span><span class="conn-guide-txt"><b>' + esc(pickL(c, 'name')) + '</b><small class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(c.guide_en || '')) + '</small></span></li>';
     });
     el.innerHTML = html + '</ul>';
   }
@@ -18724,7 +18755,7 @@
     if (!c) { el.hidden = true; return; }
     var n = connectorsData().items.filter(function (it) { return it.cat === c.id; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'coral') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small class="notranslate" lang="vi" translate="no">' + esc(c.guide_en || '') + '</small></div><span class="cat-free">' + n + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'coral') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(c.guide_en || '')) + '</small></div><span class="cat-free">' + n + '</span>';
   }
   function connCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18827,7 +18858,7 @@
     var rows = vocabData().items.filter(function (it) { return it.cat === c.id; });
     var s = rows.filter(function (it) { return it.tier === 'sample'; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sand') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(c.desc_en || '') + '</small></div><span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(c.tint || 'sand') + '">' + esc(c.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(c, 'name')) + '</b><small>' + esc(txD(c.desc_en || '')) + '</small></div><span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
   }
   function vocCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -18843,7 +18874,7 @@
       '</div>' +
       '<div class="jp-row">' +
         '<div class="jp-main">' +
-          '<div class="jp-big notranslate" lang="vi" translate="no">' + esc(it.w) + ' <span class="voc-pos">' + esc(it.pos) + '</span></div>' +
+          '<div class="jp-big notranslate" lang="vi" translate="no">' + esc(it.w) + ' <span class="voc-pos" lang="' + esc(xLang()) + '" translate="yes">' + esc(posLabel(it.pos)) + '</span></div>' +
           phonRow(it.w, it.say) +
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.w) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
@@ -18957,7 +18988,7 @@
     var L = it.levels[lv] || it.levels[1];
     return '<div class="vb-lv-tag">' + esc(t(vbLvKey(lv))) + '</div>' +
       '<div class="vb-jp notranslate" lang="vi" translate="no">' + esc(L.t) + '</div>' + phonRow(L.t, '') +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('vibeTag')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(L.note) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('vibeTag')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(L.note)) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(L.t) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(L.t) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -18986,7 +19017,7 @@
           : '<span class="pro-badge">👑 ' + esc(t('pro')) + '</span>') +
         '<button class="star-btn' + (on ? ' is-on' : '') + '" type="button" data-vb-star="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? t('starAriaOn') : t('starAria')) + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>' +
-      '<div class="vb-scene notranslate" lang="vi" translate="no">' + esc(it.scene) + '</div>' +
+      '<div class="vb-scene notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.scene)) + '</div>' +
       '<div class="vb-slider-row"><input class="vb-range" type="range" min="0" max="2" step="1" value="' + lv + '" data-vb-range="' + esc(it.id) + '" aria-label="' + esc(t('vibeSliderAria')) + '" aria-valuetext="' + esc(t(vbLvKey(lv))) + '"></div>' +
       '<div class="vb-stops">' + stops + '</div>' +
       '<div class="vb-stage">' + vbStage(it, lv) + '</div>' +
@@ -19064,7 +19095,7 @@
     var rows = rizzData().items.filter(function (it) { return it.group === g.id; });
     var s = rows.filter(function (it) { return it.tier === 'sample'; }).length;
     el.hidden = false; el.className = 'cat-banner';
-    el.innerHTML = '<span class="cat-ico tint-' + esc(g.tint || 'pink') + '">' + esc(g.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(g, 'name')) + '</b><small>' + esc(g.desc_en || '') + '</small></div><span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
+    el.innerHTML = '<span class="cat-ico tint-' + esc(g.tint || 'pink') + '">' + esc(g.icon) + '</span><div class="cat-txt"><b>' + esc(pickL(g, 'name')) + '</b><small>' + esc(txD(g.desc_en || '')) + '</small></div><span class="cat-free">' + rows.length + ' · ' + s + ' ' + esc(t('sample')) + '</span>';
   }
   function rizzCard(it) {
     var locked = it.tier === 'pro' && !isPro();
@@ -19086,7 +19117,7 @@
         '</div>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.line) + '" data-lang="vi-VN" data-rate="1" data-pulse="1" aria-label="' + esc(t('listenAria')) + '">🔊</button>' +
       '</div>' +
-      '<div class="tip-box"><span class="tip-tag">' + esc(t('rizzTip')) + '</span><p class="notranslate" lang="vi" translate="no">' + esc(it.use) + '</p></div>' +
+      '<div class="tip-box"><span class="tip-tag">' + esc(t('rizzTip')) + '</span><p class="notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(it.use)) + '</p></div>' +
       '<div class="actions">' +
         '<button class="act act-primary" type="button" data-speak="' + esc(it.line) + '" data-lang="vi-VN" data-rate="1" data-pulse="1">🔊 ' + esc(t('listen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.line) + '" data-lang="vi-VN" data-rate="0.8" data-pulse="1">🐢 ' + esc(t('slow')) + '</button>' +
@@ -19353,22 +19384,22 @@
       var vbit = vbById(p[1]);
       if (!vbit) return null;
       var lv = vbit.levels[1] || vbit.levels[0];
-      return { id: key, ko: lv.t, rom: '', meaning: lv.note, src: 'vibe' };
+      return { id: key, ko: lv.t, rom: '', meaning: txD(lv.note), src: 'vibe' };
     }
     if (kind === 'rg') {
       var rit = null; regionalData().items.forEach(function (x) { if (x.id === p[1]) rit = x; });
       if (!rit) return null;
-      return { id: key, ko: rit.other, rom: '', meaning: rit.us + ' — ' + rit.note, src: 'regional' };
+      return { id: key, ko: rit.other, rom: '', meaning: rit.us + ' — ' + txD(rit.note), src: 'regional' };
     }
     if (kind === 'tb') {
       var tit = null; textbookData().items.forEach(function (x) { if (x.id === p[1]) tit = x; });
       if (!tit) return null;
-      return { id: key, ko: tit.real, rom: '', meaning: tit.textbook + ' (textbook) — ' + tit.note, src: 'textbook' };
+      return { id: key, ko: tit.real, rom: '', meaning: tit.textbook + ' (' + t('textbookTextbook') + ') — ' + txD(tit.note), src: 'textbook' };
     }
     if (kind === 'rz') {
       var zit = rzById(p[1]);
       if (!zit) return null;
-      return { id: key, ko: zit.line, rom: '', meaning: zit.use, src: 'rizz' };
+      return { id: key, ko: zit.line, rom: '', meaning: txD(zit.use), src: 'rizz' };
     }
     if (kind === 'pr') {
       var prit = pronById(p[1]);
@@ -19383,12 +19414,12 @@
     if (kind === 'hm') {
       var hit = null; humorData().items.forEach(function (x) { if (x.id === p[1]) hit = x; });
       if (!hit) return null;
-      return { id: key, ko: hit.en, rom: '', meaning: hit.real + ' (' + hit.literal + ')', src: 'humor' };
+      return { id: key, ko: hit.en, rom: '', meaning: txD(hit.real) + ' (' + txD(hit.literal) + ')', src: 'humor' };
     }
     if (kind === 'lt') {
       var lit = null; literalData().items.forEach(function (x) { if (x.id === p[1]) lit = x; });
       if (!lit) return null;
-      return { id: key, ko: lit.right, rom: '', meaning: '❌ ' + lit.wrong + ' — ' + lit.why, src: 'literal' };
+      return { id: key, ko: lit.right, rom: '', meaning: '❌ ' + lit.wrong + ' — ' + txD(lit.why), src: 'literal' };
     }
     if (kind === 'gw') {
       var gwen = null; connectorsData().items.forEach(function (x) { if (x.id === p[1]) gwen = x; });
@@ -19646,7 +19677,7 @@
   function tqIsCorrect(q, i) { return tqOptionLevel(q, i) === q.target; }
   function tqSnapshot(q) {
     var part = (q.set.levels || [])[q.target] || {};
-    return { id: 'vb:' + q.set.id + ':' + TONE_LEVELS[q.target], ko: part.t || '', rom: '', meaning: part.note || '', src: 'vibe' };
+    return { id: 'vb:' + q.set.id + ':' + TONE_LEVELS[q.target], ko: part.t || '', rom: '', meaning: txD(part.note || ''), src: 'vibe' };
   }
   function openVibeLab() {
     ensureTone(function () { tqStart(false); });
@@ -19738,7 +19769,7 @@
         '</span>' +
       '</div>' +
       '<p class="tq-cmp-ko notranslate" lang="vi" translate="no">' + sent + '</p>' +
-      '<p class="tq-cmp-en notranslate" lang="vi" translate="no">' + esc(cur.note || '') + '</p>' +
+      '<p class="tq-cmp-en notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(cur.note || '')) + '</p>' +
     '</div>';
   }
   function renderTq() {
@@ -19774,14 +19805,14 @@
     if (!q) return;
     var set = q.set;
     var num = '#' + String(parseInt(String(set.id).split('-')[1], 10) || 0).padStart(3, '0');
-    var sitEn = esc(set.scene || '');
+    var sitEn = esc(txD(set.scene || ''));
     var html = '<div class="tq-top">' +
         '<span class="tq-prog" id="tqProgress">' + esc(fmt(t('tqProgress'), { i: st.idx + 1, n: st.queue.length })) + '</span>' +
         '<span class="tq-daily">' + esc(st.practice ? '👑 Pro' : fmt(t('tqDaily'), { n: st.day.count })) + '</span>' +
       '</div>' +
       '<div class="tq-sit">' +
         '<div class="tq-chips"><span class="chip pat-num">' + esc(num) + '</span><span class="chip sit-chip">' + esc(toneCatLabel(set.cat)) + '</span></div>' +
-        '<p class="tq-sit-en tq-sit-main notranslate" lang="vi" translate="no">' + sitEn + '</p>' +
+        '<p class="tq-sit-en tq-sit-main notranslate" lang="' + esc(xLang()) + '" translate="no">' + sitEn + '</p>' +
       '</div>';
     var optsHTML = '';
     if (q.mode === 'temp') {
@@ -19841,7 +19872,7 @@
         '<div class="tq-why">' +
           '<span class="tq-why-tag">' + esc(t('tqWhy')) + '</span>' +
           '<p class="tq-why-line">' + esc(toneLvName(q.target)) + ' (' + esc(TONE_KO[q.target]) + ') — ' + esc(toneLvSub(q.target)) + '</p>' +
-          '<p class="tq-why-note notranslate" lang="vi" translate="no">' + esc(targetPart.note || '') + '</p>' +
+          '<p class="tq-why-note notranslate" lang="' + esc(xLang()) + '" translate="no">' + esc(txD(targetPart.note || '')) + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="tq-cmp">' + [0, 1, 2].map(function (lv) { return tqCompareRow(q, lv); }).join('') + '</div>' +
@@ -19954,12 +19985,12 @@
         var others = sample(same, 3);
         var rOpts = shuffle([it.other].concat(others.map(function (x) { return x.other; })));
         qs.push({
-          big: it.us, bigSub: it.scene, bigLang: 'en',
+          big: it.us, bigSub: txD(it.scene), bigLang: state.lang,
           prompt: fmt('quizPromptRegional', { r: reg ? pickL(reg, 'name') : it.region }), promptSub: '',
           options: rOpts.map(function (o) { return { main: o, sub: '', lang: 'en' }; }),
           correct: rOpts.indexOf(it.other),
-          explain: it.other + ' — ' + it.note,
-          snap: { id: 'rg:' + it.id, ko: it.other, rom: '', meaning: it.us + ' — ' + it.note, src: 'regional' }
+          explain: it.other + ' — ' + txD(it.note),
+          snap: { id: 'rg:' + it.id, ko: it.other, rom: '', meaning: it.us + ' — ' + txD(it.note), src: 'regional' }
         });
       });
       return qs;
@@ -19971,12 +20002,12 @@
         var others = sample(aItems.filter(function (x) { return x.id !== it.id && x.real !== it.real; }), 3);
         var tOpts = shuffle([it.real].concat(others.map(function (x) { return x.real; })));
         qs.push({
-          big: it.textbook, bigSub: it.scene, bigLang: 'en',
+          big: it.textbook, bigSub: txD(it.scene), bigLang: state.lang,
           prompt: t('quizPromptTextbook'), promptSub: '',
           options: tOpts.map(function (o) { return { main: o, sub: '', lang: 'en' }; }),
           correct: tOpts.indexOf(it.real),
-          explain: it.real + ' — ' + it.note,
-          snap: { id: 'tb:' + it.id, ko: it.real, rom: '', meaning: it.textbook + ' (textbook) — ' + it.note, src: 'textbook' }
+          explain: it.real + ' — ' + txD(it.note),
+          snap: { id: 'tb:' + it.id, ko: it.real, rom: '', meaning: it.textbook + ' (' + t('textbookTextbook') + ') — ' + txD(it.note), src: 'textbook' }
         });
       });
       return qs;
@@ -20199,16 +20230,16 @@
     vocabData().items.forEach(function (it) {
       var c = vocCat(it.cat);
       add('vocab', it.id, it.w, it.say, vocMeaning(it), it.w, 'vi-VN',
-          gsL(it, 'm') + ' ' + it.ex + ' ' + it.tip + ' ' + it.pos + ' ' + (c ? gsL(c, 'name') : ''));
+          gsL(it, 'm') + ' ' + it.ex + ' ' + it.tip + ' ' + it.pos + ' ' + posLabel(it.pos) + ' ' + (c ? gsL(c, 'name') : ''));
     });
     vibeData().items.forEach(function (it) {
       var c = vibeCat(it.cat), L = it.levels[1] || it.levels[0];
-      var extra = it.scene + ' ' + (c ? gsL(c, 'name') : '') + ' ' + it.levels.map(function (x) { return x.t + ' ' + x.note; }).join(' ');
-      add('vibe', it.id, L.t, '', L.note, L.t, 'vi-VN', extra);
+      var extra = txDA(it.scene) + ' ' + (c ? gsL(c, 'name') : '') + ' ' + it.levels.map(function (x) { return x.t + ' ' + txDA(x.note); }).join(' ');
+      add('vibe', it.id, L.t, '', txD(L.note), L.t, 'vi-VN', extra);
     });
     rizzData().items.forEach(function (it) {
       var g = rizzGroup(it.group);
-      add('rizz', it.id, it.line, '', it.use, it.line, 'vi-VN', it.use + ' ' + (g ? gsL(g, 'name') : ''));
+      add('rizz', it.id, it.line, '', txD(it.use), it.line, 'vi-VN', txDA(it.use) + ' ' + (g ? gsL(g, 'name') : ''));
     });
     patternsData().items.forEach(function (it) {
       var lv = patLevel(it.level), e0 = (it.ex && it.ex[0]) || { h: it.formula, n: it.nuance };
@@ -20223,10 +20254,10 @@
     regionalData().items.forEach(function (it) {
       var r = regionalRegion(it.region);
       add('regional', it.id, it.us, '', it.other, it.us, 'vi-VN',
-          it.other + ' ' + it.scene + ' ' + it.note + ' ' + (r ? gsL(r, 'name') : ''));
+          it.other + ' ' + txDA(it.scene) + ' ' + txDA(it.note) + ' ' + (r ? gsL(r, 'name') : ''));
     });
     textbookData().items.forEach(function (it) {
-      add('textbook', it.id, it.real, '', it.textbook, it.real, 'vi-VN', it.textbook + ' ' + it.scene + ' ' + it.note);
+      add('textbook', it.id, it.real, '', it.textbook, it.real, 'vi-VN', it.textbook + ' ' + txDA(it.scene) + ' ' + txDA(it.note));
     });
     businessData().items.forEach(function (it) {
       var c = bizCat(it.cat);
@@ -20234,11 +20265,11 @@
     });
     humorData().items.forEach(function (it) {
       var c = humCat(it.cat);
-      add('humor', it.id, it.en, '', it.real, it.en, 'vi-VN', it.literal + ' ' + it.real + ' ' + it.nunchi + ' ' + (c ? gsL(c, 'name') : ''));
+      add('humor', it.id, it.en, '', it.real, it.en, 'vi-VN', txDA(it.literal) + ' ' + txDA(it.real) + ' ' + txDA(it.nunchi) + ' ' + (c ? gsL(c, 'name') : ''));
     });
     literalData().items.forEach(function (it) {
       var c = litCat(it.cat);
-      add('literal', it.id, it.right, '', it.wrong + ' → ' + it.why, it.right, 'vi-VN', it.wrong + ' ' + it.meaning + ' ' + it.why + ' ' + (c ? gsL(c, 'name') : ''));
+      add('literal', it.id, it.right, '', it.wrong + ' → ' + it.why, it.right, 'vi-VN', it.wrong + ' ' + txDA(it.meaning) + ' ' + txDA(it.why) + ' ' + (c ? gsL(c, 'name') : ''));
     });
     connectorsData().items.forEach(function (it) {
       var c = connCat(it.cat);
@@ -20403,10 +20434,10 @@
       return bizFiltered().map(function (it) { return { main: it.en, en: it.en, mean: it.tip, meaningLang: 'en-US' }; });
     }
     if (kind === 'humor') {
-      return humFiltered().map(function (it) { return { main: it.en, en: it.en, mean: it.literal + ' → ' + it.real, meaningLang: 'en-US' }; });
+      return humFiltered().map(function (it) { return { main: it.en, en: it.en, mean: txD(it.literal) + ' → ' + txD(it.real), meaningLang: micLocale() }; });
     }
     if (kind === 'literal') {
-      return litFiltered().map(function (it) { return { main: it.right, en: it.right, mean: it.why, meaningLang: 'en-US' }; });
+      return litFiltered().map(function (it) { return { main: it.right, en: it.right, mean: txD(it.why), meaningLang: micLocale() }; });
     }
     if (kind === 'connectors') {
       return connFiltered().map(function (it) { return { main: it.ex, en: it.ex, mean: it.en + '. ' + it.easy, meaningLang: 'en-US' }; });
